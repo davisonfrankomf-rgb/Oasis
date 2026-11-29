@@ -1,7 +1,7 @@
 -- Oasis Mind — banco de dados (cole no Supabase > SQL Editor e execute)
 -- Crie o projeto na região da UE (ex.: Frankfurt, eu-central-1).
 
--- Compras: preenchida pelo webhook do checkout
+-- Assinaturas: preenchida pelo webhook da Stripe (api/stripe-webhook.js)
 create table if not exists public.purchases (
   id bigserial primary key,
   email text not null,
@@ -10,6 +10,9 @@ create table if not exists public.purchases (
   status text not null default 'active' check (status in ('active','revoked')),
   provider text,
   order_id text,
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  current_period_end timestamptz,
   updated_at timestamptz not null default now(),
   unique (email, product)
 );

@@ -39,7 +39,18 @@ const palavras = txt => (String(txt || '').trim().match(/\S+/g) || []).length;
 const mmss = s => `${Math.floor(s / 60)}:${pad(Math.max(0, s % 60))}`;
 
 /* ---------- Estado ---------- */
-const S = { user: null, sb: null, access: false, profile: null, entries: [], reminders: [], focus: [], loaded: false };
+const S = { user: null, sb: null, access: false, provider: null, profile: null, entries: [], reminders: [], focus: [], loaded: false, pago: false };
+// Cache local: o app abre na hora com os dados do aparelho e sincroniza em segundo plano
+const cacheKey = () => 'oasis_cache_' + (S.user && S.user.id);
+function salvarCache() {
+  if (DEMO || !S.user) return;
+  LS.set(cacheKey(), { access: S.access, provider: S.provider, profile: S.profile, entries: S.entries.slice(0, 200), reminders: S.reminders, focus: S.focus.slice(0, 100) });
+}
+function lerCache() {
+  const c = LS.get(cacheKey(), null);
+  if (!c || !c.access || !c.profile) return false;
+  Object.assign(S, c, { loaded: true }); return true;
+}
 
 /* ---------- Supabase ---------- */
 function carregarScript(src) {
@@ -83,7 +94,8 @@ const Auth = {
   },
   async sair() {
     if (!DEMO) await S.sb.auth.signOut();
-    Object.assign(S, { user: null, profile: null, entries: [], reminders: [], focus: [], loaded: false });
+    if (S.user) LS.del(cacheKey());
+    Object.assign(S, { user: null, access: false, provider: null, profile: null, entries: [], reminders: [], focus: [], loaded: false });
     LS.del('oasis_demo_user');
   }
 };
@@ -102,38 +114,41 @@ const Db = {
     }
     const desde = somaDias(hoje(), -90);
     const [compras, perfil, entradas, lembretes, foco] = await Promise.all([
-      S.sb.from('purchases').select('product,status').eq('status', 'active'),
+      S.sb.from('purchases').select('product,status,provider').eq('status', 'active'),
       S.sb.from('profiles').select('*').eq('user_id', S.user.id).maybeSingle(),
       S.sb.from('entries').select('id,kind,local_date,mood,energy,prompt,body,created_at').gte('local_date', desde).order('created_at', { ascending: false }).limit(300),
       S.sb.from('reminders').select('*').order('time'),
       S.sb.from('focus_sessions').select('*').gte('local_date', somaDias(hoje(), -30)).order('started_at', { ascending: false }).limit(200)
     ]);
+    if (compras.error || perfil.error || entradas.error) throw new Error('sync');
     S.access = (compras.data || []).length > 0;
+    S.provider = (compras.data || [])[0]?.provider || null;
     S.profile = perfil.data || null;
     S.entries = entradas.data || [];
     S.reminders = lembretes.data || [];
     S.focus = foco.data || [];
     if (S.profile?.locale && window.I18N[S.profile.locale] && (CFG.idiomasAtivos || ['en']).includes(S.profile.locale)) LANG = S.profile.locale;
     S.loaded = true;
+    salvarCache();
   },
   async salvarPerfil(p) {
     const row = { ...(S.profile || {}), ...p, user_id: S.user.id, email: S.user.email, updated_at: new Date().toISOString() };
     if (DEMO) { S.profile = row; LS.set('oasis_profile', row); return; }
     const { data, error } = await S.sb.from('profiles').upsert(row).select().single();
     if (error) throw error;
-    S.profile = data;
+    S.profile = data; salvarCache();
   },
   async criarEntrada(e) {
     const row = { id: uid(), kind: 'journal', local_date: hoje(), created_at: new Date().toISOString(), ...e };
     if (DEMO) { S.entries.unshift(row); LS.set('oasis_entries', S.entries); return row; }
     const { data, error } = await S.sb.from('entries').insert({ ...row, user_id: S.user.id }).select('id,kind,local_date,mood,energy,prompt,body,created_at').single();
     if (error) throw error;
-    S.entries.unshift(data); return data;
+    S.entries.unshift(data); salvarCache(); return data;
   },
   async apagarEntrada(id) {
     if (!DEMO) { const { error } = await S.sb.from('entries').delete().eq('id', id); if (error) throw error; }
     S.entries = S.entries.filter(e => e.id !== id);
-    if (DEMO) LS.set('oasis_entries', S.entries);
+    if (DEMO) LS.set('oasis_entries', S.entries); else salvarCache();
   },
   async salvarLembrete(r) {
     const row = { ...r, id: r.id || uid(), user_id: S.user.id };
@@ -144,17 +159,18 @@ const Db = {
     const { data, error } = await S.sb.from('reminders').upsert(row).select().single();
     if (error) throw error;
     S.reminders = [...S.reminders.filter(x => x.id !== data.id), data].sort((a, b) => a.time.localeCompare(b.time));
-    return data;
+    salvarCache(); return data;
   },
   async apagarLembrete(id) {
     if (!DEMO) { const { error } = await S.sb.from('reminders').delete().eq('id', id); if (error) throw error; }
     S.reminders = S.reminders.filter(r => r.id !== id);
-    if (DEMO) LS.set('oasis_reminders', S.reminders);
+    if (DEMO) LS.set('oasis_reminders', S.reminders); else salvarCache();
   },
   async salvarFoco(f) {
     const row = { id: uid(), ...f };
     S.focus.unshift(row);
     if (DEMO) { LS.set('oasis_focus_sessions', S.focus); return; }
+    salvarCache();
     const { error } = await S.sb.from('focus_sessions').insert({ ...row, user_id: S.user.id });
     if (error) console.error(error);
   },
@@ -189,7 +205,7 @@ function confirmar(msg) {
 }
 const go = h => { if (location.hash === h) render(); else location.hash = h; };
 const pais = () => DATA.countries[S.profile?.country] || DATA.countries.OTHER;
-const MOOD_COR = { 1: '#BDA4F2', 2: '#D9C9F7', 3: '#E2D9CC', 4: '#9FDCD2', 5: '#4FB3A5' };
+const MOOD_COR = { 1: '#BDA4F2', 2: '#D9C9F7', 3: '#C4E6DF', 4: '#8FD3C7', 5: '#3FA796' };
 const hashN = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const RISCO = /\b(kill myself|end my life|suicid\w*|want to die|wanna die|self[- ]?harm|hurt myself|cut myself|no reason to live|better off dead|overdos\w*|umbringen|selbstmord|suizid|me suicider|suicidarme|matarme|matar-me|suicidar)\b/i;
 
@@ -209,45 +225,54 @@ function ligarMic(btn, campo) {
   };
 }
 
-/* ---------- Login (padrão Inabaláveis) ---------- */
+/* ---------- Login por código (padrão Inabaláveis) ---------- */
 function telaLogin() {
   view.innerHTML = `<section class="login">
     <div class="login-hero"><img src="assets/logo.png" alt="Oasis Mind"><p>${esc(t('app.tagline'))}</p></div>
     <form class="card form" id="fEmail" novalidate>
       <div class="field"><label class="label" for="email">${esc(t('login.emailLabel'))}</label>
-        <input class="input" id="email" type="email" inputmode="email" autocomplete="email" required placeholder="${esc(t('login.emailPh'))}"></div>
+        <input class="input" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required placeholder="${esc(t('login.emailPh'))}" value="${esc(LS.get('oasis_last_email', ''))}"></div>
       <div class="field" id="wrapSenha" hidden><label class="label" for="senha">${esc(t('login.password'))}</label>
         <input class="input" id="senha" type="password" autocomplete="current-password"></div>
       <div class="field" id="wrapCod" hidden><label class="label" for="codigo">${esc(t('login.codeLabel'))}</label>
         <input class="input code-input" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*"></div>
       <div class="err" id="erro" role="alert"></div>
       <button class="btn" id="bEntrar" type="submit">${esc(t('login.sendAccess'))}</button>
+      <div class="bar" id="codAcoes" hidden><button class="link-btn" type="button" id="bReenviar">${esc(t('login.resend'))}</button><button class="link-btn" type="button" id="bTrocar">${esc(t('login.change'))}</button></div>
       <button class="btn sec" id="bModo" type="button">${esc(t('login.withPassword'))}</button>
     </form>
-    <p class="ajuda" id="ajuda">${esc(DEMO ? t('login.demo') : t('login.help2'))}</p>
+    <p class="ajuda" id="ajuda">${esc(DEMO ? t('login.demo') : S.pago ? t('pay.loginHelp') : t('login.help2'))}</p>
   </section>`;
   let etapa = 1, modoSenha = false;
+  const reset = () => { etapa = 1; $('#wrapCod').hidden = true; $('#codAcoes').hidden = true; $('#email').readOnly = false; $('#bEntrar').textContent = modoSenha ? t('login.signin') : t('login.sendAccess'); };
   $('#bModo').onclick = () => {
-    modoSenha = !modoSenha; etapa = 1; $('#erro').textContent = '';
-    $('#wrapSenha').hidden = !modoSenha; $('#wrapCod').hidden = true; $('#email').readOnly = false;
-    $('#bEntrar').textContent = modoSenha ? t('login.signin') : t('login.sendAccess');
+    modoSenha = !modoSenha; $('#erro').textContent = ''; reset();
+    $('#wrapSenha').hidden = !modoSenha;
     $('#bModo').textContent = modoSenha ? t('login.withoutPassword') : t('login.withPassword');
     if (modoSenha) $('#senha').focus();
   };
+  $('#bTrocar').onclick = () => { reset(); $('#email').focus(); };
+  $('#bReenviar').onclick = async () => {
+    try { await Auth.enviar($('#email').value.trim().toLowerCase()); aviso(t('login.sentHelp')); } catch (e) { $('#erro').textContent = t('err.generic'); }
+  };
+  $('#codigo').addEventListener('input', () => { const v = $('#codigo').value.replace(/\D/g, ''); $('#codigo').value = v; if (v.length === 6 || v.length === 8) $('#fEmail').requestSubmit(); });
   $('#fEmail').addEventListener('submit', async ev => {
     ev.preventDefault();
     const email = $('#email').value.trim().toLowerCase(), erro = $('#erro'), b = $('#bEntrar');
     erro.textContent = '';
     if (!/^\S+@\S+\.\S+$/.test(email)) { erro.textContent = t('err.email'); return; }
+    if (b.disabled) return;
     b.disabled = true;
     try {
+      LS.set('oasis_last_email', email);
       if (modoSenha) { await Auth.entrarSenha(email, $('#senha').value); S.loaded = false; return render(); }
       if (etapa === 1) {
+        b.textContent = t('login.sending');
         await Auth.enviar(email);
-        etapa = 2; $('#wrapCod').hidden = false; $('#email').readOnly = true; b.textContent = t('login.enterCode');
+        etapa = 2; $('#wrapCod').hidden = false; $('#codAcoes').hidden = false; $('#email').readOnly = true; b.textContent = t('login.enterCode');
         $('#ajuda').textContent = DEMO ? t('login.demo') : t('login.sentHelp'); $('#codigo').focus();
       } else { await Auth.verificar(email, $('#codigo').value.trim()); S.loaded = false; return render(); }
-    } catch (err) { erro.textContent = err.message || t('err.generic'); }
+    } catch (err) { erro.textContent = err.message && !/rate|seconds/i.test(err.message) ? err.message : t('err.generic'); if (etapa === 1) b.textContent = t('login.sendAccess'); }
     b.disabled = false;
   });
 }
@@ -271,16 +296,52 @@ function telaSenha() {
   });
 }
 
+/* ---------- Assinatura (Stripe) ---------- */
+async function chamarApi(path, body = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (S.sb) { const tk = await token(); if (tk) headers.Authorization = `Bearer ${tk}`; }
+  const r = await fetch(path, { method: 'POST', headers, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || 'erro'), { status: r.status });
+  return d;
+}
+async function assinar(btn) {
+  if (DEMO) { S.access = true; return render(); }
+  btn.disabled = true;
+  try { const d = await chamarApi('/api/checkout', { email: S.user?.email }); location.href = d.url; }
+  catch (e) { aviso(t('err.generic')); btn.disabled = false; }
+}
+async function abrirPortal(btn) {
+  btn.disabled = true;
+  try { const d = await chamarApi('/api/portal'); location.href = d.url; }
+  catch (e) { aviso(e.status === 404 ? t('sub.none') : t('err.generic')); btn.disabled = false; }
+}
+let esperaPago = 0;
 function telaSemAcesso() {
-  view.innerHTML = `<div class="center">
-    <img class="logo" src="assets/logo.png" alt="Oasis Mind">
-    <h1>${esc(t('noaccess.title', { email: S.user.email }))}</h1>
-    <p class="muted">${esc(t('noaccess.sub'))}</p>
-    <a class="btn" href="${esc(CFG.checkout?.anual || CFG.paginaVendas)}">${esc(t('noaccess.buy'))}</a>
-    <button class="btn sec" id="re">${esc(t('noaccess.retry'))}</button>
-    <button class="btn sec" id="sair">${esc(t('noaccess.other'))}</button>
-  </div>`;
-  $('#re').onclick = () => { S.loaded = false; render(); };
+  if (S.pago && esperaPago < 12) {
+    view.innerHTML = `<div class="center" style="align-items:center;text-align:center;padding-top:40px">
+      <div class="done-ico">${ico('i-check')}</div><h1>${esc(t('pay.waiting'))}</h1><p class="muted">${esc(t('pay.waitingSub'))}</p><span class="typing"><i></i><i></i><i></i></span></div>`;
+    esperaPago++;
+    setTimeout(async () => { try { await Db.carregar(); } catch (e) {} if (S.access) S.pago = false; render(); }, 2500);
+    return;
+  }
+  const preco = CFG.precoMensal || '€14.90';
+  view.innerHTML = `
+    <div class="head"><span class="eyebrow">${esc(t('pay.eyebrow'))}</span><h1>${esc(t('pay.title'))}</h1><p>${esc(t('pay.sub'))}</p></div>
+    ${S.pago ? `<div class="card ghost"><p class="small">${esc(t('pay.slow'))}</p></div>` : ''}
+    <div class="card plano">
+      <span class="label">${esc(t('pay.plan'))}</span>
+      <div class="preco"><b>${esc(preco)}</b><span>${esc(t('pay.per'))}</span></div>
+      <ul class="lista-check">${['f1', 'f2', 'f3', 'f4', 'f5'].map(k => `<li>${ico('i-check')}<span>${esc(t('pay.' + k))}</span></li>`).join('')}</ul>
+      <button class="btn" id="assinar">${esc(t('pay.cta'))}</button>
+      <p class="small muted" style="text-align:center">${esc(t('pay.cancel'))}</p>
+      <div class="seguro">${ico('i-lock')}${esc(t('pay.secure'))}</div>
+    </div>
+    <p class="small muted" style="text-align:center">${esc(t('pay.as', { email: S.user.email }))}</p>
+    <button class="btn sec" id="re">${esc(t('pay.already'))}</button>
+    <button class="link-btn" id="sair" style="align-self:center">${esc(t('pay.other'))}</button>`;
+  $('#assinar').onclick = () => assinar($('#assinar'));
+  $('#re').onclick = async () => { $('#re').disabled = true; try { await Db.carregar(); } catch (e) {} render(); };
   $('#sair').onclick = async () => { await Auth.sair(); render(); };
 }
 
@@ -380,7 +441,6 @@ function telaHoje() {
   const tip = DATA.tips[hashN(hoje()) % DATA.tips.length];
 
   view.innerHTML = `
-    <div class="top"><img class="logo" src="assets/logo.png" alt="Oasis Mind"><a class="icon-btn" href="#ajustes" aria-label="${esc(t('nav.settings'))}">${ico('i-gear')}</a></div>
     <div><div class="eyebrow">${esc(dataLonga())}</div><h1>${esc(t(greet, { name: S.profile.name }))}</h1></div>
     <a class="card aqua hero-write" href="#escrever">
       <span class="tag">${ico('i-pen')}${esc(escritoHoje ? t('today.writtenToday') : t('today.write'))}</span>
@@ -392,7 +452,7 @@ function telaHoje() {
       <a class="tool" href="#foco"><span class="ico">${ico('i-target')}</span><b>${esc(t('today.focus'))}</b><span>${esc(t('today.focusSub', { m: minutosFoco(hoje()) }))}</span></a>
       <a class="tool" href="#respirar"><span class="ico">${ico('i-wind')}</span><b>${esc(t('today.breathe'))}</b><span>${esc(t('today.breatheSub'))}</span></a>
     </div>
-    <a class="ritual" href="#lembretes">
+    <a class="item" href="#lembretes">
       <div class="ico">${ico('i-bell')}</div>
       <div class="txt"><b>${esc(prox ? prox.r.label : t('today.noReminders'))}</b><span>${esc(prox ? `${t('today.next')} · ${prox.add === 0 ? '' : letraDia(somaDias(hoje(), prox.add)) + ' '}${prox.r.time}` : t('today.addReminder'))}</span></div>
       ${ico('i-arrow')}
@@ -411,7 +471,7 @@ function telaHoje() {
 function telaEscrever() {
   let mood = 3, ip = hashN(hoje()) % DATA.journalPrompts.length;
   view.innerHTML = `
-    <div class="bar"><a class="icon-btn" href="#hoje" aria-label="${esc(t('common.close'))}">${ico('i-back')}</a><span class="title">${esc(dataCurta(hoje()))}</span><span style="width:44px"></span></div>
+    <a class="back" href="#hoje">${ico('i-back')}${esc(t('common.back'))}</a>
     <div><h1>${esc(t('write.title'))}</h1><p class="muted" style="margin-top:6px">${esc(t('write.sub'))}</p></div>
     <div class="card"><span class="label">${esc(t('mood.label'))}</span><div class="moods">
       ${[1, 2, 3, 4, 5].map(v => `<button type="button" data-m="${v}" aria-pressed="${v === 3}"><i style="background:${MOOD_COR[v]}"></i>${esc(t('mood.' + v))}</button>`).join('')}</div>
@@ -480,7 +540,7 @@ function listaLinhas() {
 }
 function telaCrise() {
   view.innerHTML = `
-    <div class="bar"><a class="icon-btn" href="#hoje" aria-label="${esc(t('common.close'))}">${ico('i-close')}</a><span></span><span style="width:44px"></span></div>
+    <a class="back" href="#hoje">${ico('i-back')}${esc(t('common.back'))}</a>
     <h1>${esc(t('crisis.title'))}</h1><p>${esc(t('crisis.body'))}</p>
     ${listaLinhas()}
     <a class="btn sec" href="#respirar">${esc(t('nav.breathe'))}</a>
@@ -525,7 +585,7 @@ function telaEntrada(id) {
   const e = S.entries.find(x => String(x.id) === String(id));
   if (!e) return go('#diario');
   view.innerHTML = `
-    <div class="bar"><a class="icon-btn" href="#diario" aria-label="${esc(t('common.close'))}">${ico('i-back')}</a><span class="title">${esc(dataCurta(e.local_date))} · ${esc(horaTxt(e.created_at))}</span><span style="width:44px"></span></div>
+    <a class="back" href="#diario">${ico('i-back')}${esc(t('common.back'))}</a>
     <div>${e.mood ? `<span class="chip">${esc(t('mood.label'))} · ${esc(t('mood.' + e.mood))}</span> ` : ''}${e.energy ? `<span class="chip teal">${esc(t('energy.label'))} · ${e.energy}/5</span>` : ''}</div>
     ${e.prompt ? `<p class="serif-md" style="color:var(--teal)">${esc(e.prompt)}</p>` : ''}
     <div class="card"><p style="white-space:pre-wrap;font-size:16px;line-height:1.6">${esc(e.body)}</p><span class="small muted">${esc(t('write.words', { n: palavras(e.body) }))}</span></div>
@@ -781,14 +841,16 @@ function editarLembrete(r) {
 function telaAjustes() {
   const p = S.profile;
   view.innerHTML = `
-    <div class="bar"><a class="icon-btn" href="#hoje" aria-label="${esc(t('common.close'))}">${ico('i-back')}</a><span class="title">${esc(t('set.title'))}</span><span style="width:44px"></span></div>
+    <a class="back" href="#hoje">${ico('i-back')}${esc(t('common.back'))}</a>
+    <h1>${esc(t('set.title'))}</h1>
     <div class="card field">
       <span class="label">${esc(t('set.profile'))}</span>
       <label class="small muted" for="nome">${esc(t('ob.name'))}</label><input class="input" id="nome" value="${esc(p.name)}">
       <label class="small muted" for="pais">${esc(t('ob.country'))}</label><select class="input" id="pais">${Object.entries(DATA.countries).map(([k, c]) => `<option value="${k}" ${p.country === k ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
       <button class="btn small teal" id="salvar" style="align-self:flex-start">${esc(t('set.save'))}</button>
     </div>
-    <a class="ritual" href="#lembretes"><div class="ico">${ico('i-bell')}</div><div class="txt"><b>${esc(t('rem.title'))}</b><span>${esc(t('rem.sub'))}</span></div>${ico('i-arrow')}</a>
+    <a class="item" href="#lembretes"><div class="ico">${ico('i-bell')}</div><div class="txt"><b>${esc(t('rem.title'))}</b><span>${esc(t('rem.sub'))}</span></div>${ico('i-arrow')}</a>
+    ${DEMO || S.provider === 'admin' ? '' : `<div class="card"><span class="label">${esc(t('sub.title'))}</span><p class="small muted">${esc(t('sub.sub'))}</p><button class="btn small sec" id="portal" style="align-self:flex-start">${ico('i-card')}${esc(t('sub.manage'))}</button></div>`}
     <div class="card"><span class="label">${esc(t('set.privacyTitle'))}</span><p class="small">${esc(t('ob.privacyNote'))}</p><p class="small muted">${esc(t('set.disclaimer'))}</p></div>
     <div class="card"><span class="label">${esc(t('set.data'))}</span>
       <button class="link-btn" id="pw" style="justify-content:flex-start">${esc(t('set.password'))}</button>
@@ -802,6 +864,7 @@ function telaAjustes() {
     catch (e) { aviso(t('err.generic')); }
   };
   $('#pw').onclick = telaSenha;
+  if ($('#portal')) $('#portal').onclick = () => abrirPortal($('#portal'));
   $('#inst').onclick = instrucoesInstalar;
   $('#exp').onclick = async () => {
     const dados = await Db.exportar();
@@ -857,23 +920,45 @@ async function ativarPush() {
 }
 
 /* ---------- Roteamento ---------- */
-async function render() {
+const ROTAS_PASSIVAS = ['hoje', 'diario', 'lembretes', 'ajustes'];
+let sincronizando = false;
+function sincronizar() {
+  if (DEMO || sincronizando) return;
+  sincronizando = true;
+  Db.carregar().then(() => {
+    const ativo = document.activeElement;
+    const digitando = ativo && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ativo.tagName);
+    const rota = (location.hash || '#hoje').slice(1).split('-')[0];
+    if (!digitando && $('#modal').hidden && (ROTAS_PASSIVAS.includes(rota) || !S.access || !S.profile?.onboarded_at)) render({ silent: true });
+  }).catch(e => console.warn('sync', e)).finally(() => { sincronizando = false; });
+}
+async function render(opts = {}) {
   if (respParar) { respParar(); respParar = null; }
-  fecharModal();
+  if (!opts.silent) fecharModal();
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   $('#demoBar').hidden = !(DEMO && S.user); $('#demoBar').textContent = t('demo.bar');
-  const tabs = $('#tabs');
-  if (!S.user) { tabs.hidden = true; return telaLogin(); }
+  const tabs = $('#tabs'), top = $('#top');
+  const semApp = () => { tabs.hidden = true; top.hidden = true; };
+  if (!S.user) { semApp(); return telaLogin(); }
   if (!S.loaded) {
-    view.innerHTML = '<div class="center" style="align-items:center"><span class="typing"><i></i><i></i><i></i></span></div>';
-    try { await Db.carregar(); } catch (e) { console.error(e); view.innerHTML = `<div class="center"><p>${esc(t('err.generic'))}</p></div>`; return; }
+    if (!DEMO && lerCache()) sincronizar();
+    else {
+      semApp();
+      view.innerHTML = '<div class="center" style="align-items:center;padding-top:30vh"><span class="typing"><i></i><i></i><i></i></span></div>';
+      try { await Db.carregar(); } catch (e) { console.error(e); view.innerHTML = `<div class="center"><p>${esc(t('err.generic'))}</p><button class="btn sec" onclick="location.reload()">${esc(t('noaccess.retry'))}</button></div>`; return; }
+    }
   }
-  if (!S.access) { tabs.hidden = true; return telaSemAcesso(); }
-  if (!S.profile?.onboarded_at) { tabs.hidden = true; return telaOnboarding(); }
+  view.classList.toggle('anim', !opts.silent);
+  if (!S.access) { semApp(); return telaSemAcesso(); }
+  if (!S.profile?.onboarded_at) { semApp(); return telaOnboarding(); }
   const h = (location.hash || '#hoje').slice(1);
   const rota = h.split('-')[0];
+  top.hidden = false;
   tabs.hidden = ['escrever', 'entrada', 'ajustes'].includes(rota);
-  tabs.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.tab === rota || (rota === 'entrada' && a.dataset.tab === 'diario')));
+  const n = sequencia();
+  $('#streak').hidden = !n; $('#streak').innerHTML = `${ico('i-flame')}${n}`; $('#streak').setAttribute('aria-label', t('today.streak', { n }));
+  $('#gear').setAttribute('aria-label', t('nav.settings'));
+  tabs.querySelectorAll('a').forEach(a => { const on = a.dataset.tab === rota || (rota === 'entrada' && a.dataset.tab === 'diario') || (rota === 'escrever' && a.dataset.tab === 'diario'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (rota !== 'foco') document.title = 'Oasis Mind — Journal, Focus & Calm';
   if (rota === 'escrever') telaEscrever();
   else if (rota === 'diario') telaDiario();
@@ -883,12 +968,13 @@ async function render() {
   else if (rota === 'lembretes') telaLembretes();
   else if (rota === 'ajustes') telaAjustes();
   else telaHoje();
-  window.scrollTo(0, 0);
-  view.focus({ preventScroll: true });
+  if (!opts.silent) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
 window.addEventListener('hashchange', render);
 
 (async () => {
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('pago')) { S.pago = true; history.replaceState(null, '', location.pathname + (location.hash || '#hoje')); }
   try { await iniciarSupabase(); } catch (e) { console.error(e); }
   if (S.sb) S.sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'SIGNED_IN' && session && !S.user) { S.user = { id: session.user.id, email: session.user.email }; S.loaded = false; render(); }

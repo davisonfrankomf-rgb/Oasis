@@ -11,12 +11,9 @@ window.APP_CONFIG = {
   // Notificações push (gere com: npx web-push generate-vapid-keys)
   vapidPublicKey: 'BD2J98SkD46TYbep5zwVvaFYFG1-YqP3lDyFpy4t25wTvltdG8WOSNs_RufEMS_fHUXqJlbTKsgf6CSZtyRRJ4I',
 
-  // Página de vendas / checkout para quem ainda não tem acesso
-  checkout: {
-    anual: '',
-    mensal: ''
-  },
-  paginaVendas: 'https://oasismind.com',
+  // Preço mostrado na tela de assinatura (o valor cobrado é o do preço criado na Stripe)
+  precoMensal: '€14.90',
+  paginaVendas: 'https://oasismind.vercel.app',
 
   // E-mail de suporte mostrado em Settings
   suporteEmail: 'hello@oasismind.app',

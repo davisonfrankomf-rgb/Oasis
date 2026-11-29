@@ -36,4 +36,17 @@ export async function hasAccess(email) {
   return rows.length > 0;
 }
 
+// Chamada à API da Stripe (formulário x-www-form-urlencoded, sem dependências)
+export async function stripe(path, params = null, method = params ? 'POST' : 'GET') {
+  const body = params ? new URLSearchParams(params).toString() : undefined;
+  const r = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${env('STRIPE_SECRET_KEY')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body
+  });
+  const out = await r.json();
+  if (!r.ok) throw new Error(`stripe ${r.status} ${out?.error?.message || ''}`);
+  return out;
+}
+
 export const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
