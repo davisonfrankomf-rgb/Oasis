@@ -369,7 +369,8 @@ function telaOnboarding() {
     } else {
       corpo = `<h1>${esc(t('ob.privacy'))}</h1>
         <label class="check"><input type="checkbox" id="c1"> <span>${esc(t('ob.consentData'))}</span></label>
-        <p class="small muted">${esc(t('ob.privacyNote'))}</p>`;
+        <p class="small muted">${esc(t('ob.privacyNote'))}</p>
+        <p class="small"><a href="https://oasismind.eu/privacy" target="_blank" rel="noopener">${esc(t('legal.privacy'))}</a> · <a href="https://oasismind.eu/terms" target="_blank" rel="noopener">${esc(t('legal.terms'))}</a></p>`;
     }
     view.innerHTML = `<div class="progress" aria-hidden="true"><div style="width:${passo / total * 100}%"></div></div>
       ${corpo}<div class="err" id="err"></div>
@@ -534,7 +535,7 @@ function listaLinhas() {
   const p = pais();
   return `<div class="card">
     <div class="line"><span><b>${esc(t('crisis.emergency', { n: p.emergency }))}</b></span><a class="btn small teal" href="tel:${esc(p.emergency)}">${esc(t('crisis.call'))}</a></div>
-    ${p.lines.map(l => `<div class="line"><span>${esc(l.name)}<br><span class="small muted">${esc(l.phone)}</span></span><a class="btn small teal" href="tel:${esc(l.phone.replace(/\s/g, ''))}">${esc(t('crisis.call'))}</a></div>`).join('')}
+    ${p.lines.map(l => `<div class="line"><span>${esc(l.name)}<br><span class="small muted">${esc(l.phone)}${l.hours ? ' · ' + esc(l.hours) : ''}</span></span><a class="btn small teal" href="tel:${esc(l.phone.replace(/\s/g, ''))}">${esc(t('crisis.call'))}</a></div>`).join('')}
     <div class="line"><a class="link-btn" href="https://findahelpline.com" target="_blank" rel="noopener">${esc(t('crisis.find'))}</a></div>
   </div>`;
 }
@@ -856,6 +857,11 @@ function telaAjustes() {
       <button class="link-btn" id="pw" style="justify-content:flex-start">${esc(t('set.password'))}</button>
       <button class="link-btn" id="exp" style="justify-content:flex-start">${esc(t('set.export'))}</button>
       <button class="link-btn" id="del" style="justify-content:flex-start;color:#B42318">${esc(t('set.delete'))}</button></div>
+    <div class="card"><span class="label">${esc(t('legal.title'))}</span>
+      <a class="small" href="https://oasismind.eu/privacy" target="_blank" rel="noopener">${esc(t('legal.privacy'))}</a>
+      <a class="small" href="https://oasismind.eu/terms" target="_blank" rel="noopener">${esc(t('legal.terms'))}</a>
+      <a class="small" href="https://oasismind.eu/imprint" target="_blank" rel="noopener">${esc(t('legal.imprint'))}</a>
+      <a class="small" href="https://oasismind.eu/cancel" target="_blank" rel="noopener">${esc(t('legal.cancel'))}</a></div>
     <div class="card"><span class="label">${esc(t('set.support'))}</span><a href="mailto:${esc(CFG.suporteEmail)}">${esc(CFG.suporteEmail)}</a>
       <button class="link-btn" id="inst" style="justify-content:flex-start">${esc(t('set.install'))}</button></div>
     <button class="btn sec" id="sair">${esc(t('set.signout'))}</button>`;

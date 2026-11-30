@@ -72,7 +72,7 @@ en: {
   "price.l4": "Custom reminders on your phone",
   "price.l5": "Mood chart, streak and insights",
   "price.l6": "Export or delete your data anytime",
-  "price.cta": "Start now", "price.note": "Billed monthly. No commitment. Cancel anytime.",
+  "price.cta": "Start now", "price.note": "Billed monthly. Cancel anytime. 14-day money-back guarantee.",
   "price.secure": "Secure payment by Stripe",
   "faq.eyebrow": "FAQ", "faq.h2": "Questions, answered.",
   "faq.q1": "Is Oasis Mind therapy?", "faq.a1": "No. Oasis Mind is a self-care tool for everyday stress and does not replace a psychologist, a doctor or treatment. If you are in crisis, the app shows emergency and support lines for your country.",
@@ -81,14 +81,19 @@ en: {
   "faq.q4": "Is my journal private?", "faq.a4": "Yes. Your entries are linked only to your account and stored on servers in the EU. You can export or permanently delete everything from the settings.",
   "faq.q5": "Which devices does it work on?", "faq.a5": "Any modern phone, tablet or computer (iPhone, Android, Mac, Windows). Open the link and add it to your home screen — no app store needed.",
   "faq.q6": "Which languages is the app in?", "faq.a6": "The app is currently in English. More languages are coming soon.",
-  "faq.q7": "How do I cancel?", "faq.a7": "In the app settings, tap “Manage subscription” and cancel in two clicks. You keep access until the end of the period you already paid for.",
+  "faq.q7": "How do I cancel?", "faq.a7": "In the app go to Settings → Manage subscription, or use the “Cancel contract here” link at the bottom of this page — no sign-in needed. You keep access until the end of the period you paid for. Changed your mind in the first 14 days? You get a full refund.",
   "faq.q8": "How do I get access after paying?", "faq.a8": "Right after payment you receive an email to sign in with the same email address you used at checkout.",
   "final.h2a": "Your calmer head", "final.h2b": "starts tonight.",
   "final.p": "5 minutes a day. €9.90 a month. Cancel anytime.",
   "final.cta": "Start for €9.90/month",
   "foot.tag": "Journal, focus and breathe — in 5 minutes a day.",
   "foot.login": "Already a member? Sign in", "foot.sources": "Sources",
-  "foot.disc": "Oasis Mind is a wellbeing tool and is not a medical device. It does not diagnose or treat any condition and does not replace professional care. In an emergency, call 112."
+  "foot.disc": "Oasis Mind is a wellbeing tool and is not a medical device. It does not diagnose or treat any condition and does not replace professional care. In an emergency, call 112.",
+  "foot.imprint": "Legal notice",
+  "foot.terms": "Terms",
+  "foot.privacy": "Privacy",
+  "foot.cancel": "Cancel contract here",
+  "price.legal": "By subscribing you agree to our"
 },
 
 es: {
@@ -163,7 +168,7 @@ es: {
   "price.l4": "Recordatorios personalizados en tu móvil",
   "price.l5": "Gráfico de ánimo, racha e insights",
   "price.l6": "Exporta o borra tus datos cuando quieras",
-  "price.cta": "Empezar ahora", "price.note": "Cobro mensual. Sin permanencia. Cancela cuando quieras.",
+  "price.cta": "Empezar ahora", "price.note": "Cobro mensual. Cancela cuando quieras. Garantía de devolución de 14 días.",
   "price.secure": "Pago seguro con Stripe",
   "faq.eyebrow": "Preguntas", "faq.h2": "Preguntas frecuentes.",
   "faq.q1": "¿Oasis Mind es terapia?", "faq.a1": "No. Oasis Mind es una herramienta de autocuidado para el estrés del día a día y no sustituye a un psicólogo, un médico ni un tratamiento. Si estás en crisis, la app muestra las líneas de ayuda y emergencia de tu país.",
@@ -172,14 +177,19 @@ es: {
   "faq.q4": "¿Mi diario es privado?", "faq.a4": "Sí. Tus entradas solo están vinculadas a tu cuenta y se guardan en servidores de la UE. Puedes exportarlo o borrarlo todo definitivamente desde los ajustes.",
   "faq.q5": "¿En qué dispositivos funciona?", "faq.a5": "En cualquier móvil, tablet u ordenador moderno (iPhone, Android, Mac, Windows). Abre el enlace y añádela a la pantalla de inicio, sin tienda de apps.",
   "faq.q6": "¿En qué idiomas está la app?", "faq.a6": "Por ahora la app está en inglés. Pronto llegarán más idiomas.",
-  "faq.q7": "¿Cómo cancelo?", "faq.a7": "En los ajustes de la app, toca «Manage subscription» y cancela en dos clics. Mantienes el acceso hasta el final del periodo que ya pagaste.",
+  "faq.q7": "¿Cómo cancelo?", "faq.a7": "En la app ve a Ajustes → Manage subscription, o usa el enlace «Cancelar contrato aquí» al final de esta página, sin iniciar sesión. Mantienes el acceso hasta el final del periodo pagado. ¿Cambias de opinión en los primeros 14 días? Te devolvemos el 100 %.",
   "faq.q8": "¿Cómo accedo después de pagar?", "faq.a8": "Justo después del pago recibes un email para entrar con la misma dirección que usaste al pagar.",
   "final.h2a": "Tu mente más tranquila", "final.h2b": "empieza esta noche.",
   "final.p": "5 minutos al día. 9,90 € al mes. Cancela cuando quieras.",
   "final.cta": "Empieza por 9,90 €/mes",
   "foot.tag": "Escribe, enfócate y respira — en 5 minutos al día.",
   "foot.login": "¿Ya eres miembro? Entrar", "foot.sources": "Fuentes",
-  "foot.disc": "Oasis Mind es una herramienta de bienestar y no es un producto sanitario. No diagnostica ni trata ninguna enfermedad y no sustituye la atención profesional. En una emergencia, llama al 112."
+  "foot.disc": "Oasis Mind es una herramienta de bienestar y no es un producto sanitario. No diagnostica ni trata ninguna enfermedad y no sustituye la atención profesional. En una emergencia, llama al 112.",
+  "foot.imprint": "Aviso legal",
+  "foot.terms": "Términos",
+  "foot.privacy": "Privacidad",
+  "foot.cancel": "Cancelar contrato aquí",
+  "price.legal": "Al suscribirte aceptas nuestros"
 },
 
 pt: {
@@ -254,7 +264,7 @@ pt: {
   "price.l4": "Lembretes personalizados no telemóvel",
   "price.l5": "Gráfico de humor, sequência e insights",
   "price.l6": "Exporte ou apague os seus dados quando quiser",
-  "price.cta": "Começar agora", "price.note": "Cobrança mensal. Sem fidelização. Cancele quando quiser.",
+  "price.cta": "Começar agora", "price.note": "Cobrança mensal. Cancele quando quiser. Garantia de reembolso de 14 dias.",
   "price.secure": "Pagamento seguro pela Stripe",
   "faq.eyebrow": "Perguntas", "faq.h2": "Perguntas frequentes.",
   "faq.q1": "O Oasis Mind é terapia?", "faq.a1": "Não. O Oasis Mind é uma ferramenta de autocuidado para o stress do dia a dia e não substitui um psicólogo, um médico ou um tratamento. Se estiver em crise, a app mostra as linhas de apoio e emergência do seu país.",
@@ -263,14 +273,19 @@ pt: {
   "faq.q4": "O meu diário é privado?", "faq.a4": "Sim. As suas entradas estão ligadas apenas à sua conta e guardadas em servidores na UE. Pode exportar ou apagar tudo definitivamente nas definições.",
   "faq.q5": "Em que dispositivos funciona?", "faq.a5": "Em qualquer telemóvel, tablet ou computador moderno (iPhone, Android, Mac, Windows). Abra o link e adicione ao ecrã principal — sem loja de apps.",
   "faq.q6": "Em que idiomas está a app?", "faq.a6": "Para já a app está em inglês. Em breve chegam mais idiomas.",
-  "faq.q7": "Como cancelo?", "faq.a7": "Nas definições da app, toque em «Manage subscription» e cancele em dois cliques. Mantém o acesso até ao fim do período que já pagou.",
+  "faq.q7": "Como cancelo?", "faq.a7": "Na app vá a Definições → Manage subscription, ou use o link «Cancelar contrato aqui» no fim desta página, sem iniciar sessão. Mantém o acesso até ao fim do período pago. Mudou de ideias nos primeiros 14 dias? Devolvemos 100%.",
   "faq.q8": "Como recebo o acesso depois de pagar?", "faq.a8": "Logo após o pagamento recebe um email para entrar com o mesmo endereço que usou no pagamento.",
   "final.h2a": "A sua cabeça mais calma", "final.h2b": "começa esta noite.",
   "final.p": "5 minutos por dia. 9,90 € por mês. Cancele quando quiser.",
   "final.cta": "Comece por 9,90 €/mês",
   "foot.tag": "Escrever, focar e respirar — em 5 minutos por dia.",
   "foot.login": "Já é membro? Entrar", "foot.sources": "Fontes",
-  "foot.disc": "O Oasis Mind é uma ferramenta de bem-estar e não é um dispositivo médico. Não diagnostica nem trata qualquer doença e não substitui cuidados profissionais. Em caso de emergência, ligue 112."
+  "foot.disc": "O Oasis Mind é uma ferramenta de bem-estar e não é um dispositivo médico. Não diagnostica nem trata qualquer doença e não substitui cuidados profissionais. Em caso de emergência, ligue 112.",
+  "foot.imprint": "Aviso legal",
+  "foot.terms": "Termos",
+  "foot.privacy": "Privacidade",
+  "foot.cancel": "Cancelar contrato aqui",
+  "price.legal": "Ao subscrever aceita os nossos"
 },
 
 fr: {
@@ -345,7 +360,7 @@ fr: {
   "price.l4": "Rappels personnalisés sur votre téléphone",
   "price.l5": "Courbe d’humeur, série et analyses",
   "price.l6": "Exportez ou supprimez vos données à tout moment",
-  "price.cta": "Commencer maintenant", "price.note": "Facturation mensuelle. Sans engagement. Résiliable à tout moment.",
+  "price.cta": "Commencer maintenant", "price.note": "Facturation mensuelle. Résiliable à tout moment. Satisfait ou remboursé 14 jours.",
   "price.secure": "Paiement sécurisé par Stripe",
   "faq.eyebrow": "FAQ", "faq.h2": "Vos questions, nos réponses.",
   "faq.q1": "Oasis Mind, est-ce une thérapie ?", "faq.a1": "Non. Oasis Mind est un outil de bien-être pour le stress du quotidien et ne remplace pas un psychologue, un médecin ou un traitement. En cas de crise, l’app affiche les numéros d’aide et d’urgence de votre pays.",
@@ -354,14 +369,19 @@ fr: {
   "faq.q4": "Mon journal est-il privé ?", "faq.a4": "Oui. Vos notes sont liées uniquement à votre compte et stockées sur des serveurs dans l’UE. Vous pouvez tout exporter ou supprimer définitivement depuis les réglages.",
   "faq.q5": "Sur quels appareils ça fonctionne ?", "faq.a5": "Sur tout téléphone, tablette ou ordinateur récent (iPhone, Android, Mac, Windows). Ouvrez le lien et ajoutez-la à l’écran d’accueil — sans store.",
   "faq.q6": "Dans quelles langues est l’app ?", "faq.a6": "Pour l’instant l’app est en anglais. D’autres langues arrivent bientôt.",
-  "faq.q7": "Comment résilier ?", "faq.a7": "Dans les réglages de l’app, touchez « Manage subscription » et résiliez en deux clics. Vous gardez l’accès jusqu’à la fin de la période déjà payée.",
+  "faq.q7": "Comment résilier ?", "faq.a7": "Dans l’app, allez dans Réglages → Manage subscription, ou utilisez le lien « Résilier le contrat ici » en bas de cette page, sans connexion. Vous gardez l’accès jusqu’à la fin de la période payée. Vous changez d’avis dans les 14 premiers jours ? Remboursement intégral.",
   "faq.q8": "Comment j’obtiens l’accès après le paiement ?", "faq.a8": "Juste après le paiement, vous recevez un e-mail pour vous connecter avec la même adresse que celle utilisée lors du paiement.",
   "final.h2a": "Votre tête plus calme", "final.h2b": "commence ce soir.",
   "final.p": "5 minutes par jour. 9,90 € par mois. Sans engagement.",
   "final.cta": "Commencer pour 9,90 €/mois",
   "foot.tag": "Écrire, se concentrer et respirer — en 5 minutes par jour.",
   "foot.login": "Déjà membre ? Se connecter", "foot.sources": "Sources",
-  "foot.disc": "Oasis Mind est un outil de bien-être et n’est pas un dispositif médical. Il ne diagnostique ni ne traite aucune maladie et ne remplace pas un suivi professionnel. En cas d’urgence, appelez le 112."
+  "foot.disc": "Oasis Mind est un outil de bien-être et n’est pas un dispositif médical. Il ne diagnostique ni ne traite aucune maladie et ne remplace pas un suivi professionnel. En cas d’urgence, appelez le 112.",
+  "foot.imprint": "Mentions légales",
+  "foot.terms": "Conditions",
+  "foot.privacy": "Confidentialité",
+  "foot.cancel": "Résilier le contrat ici",
+  "price.legal": "En vous abonnant, vous acceptez nos"
 },
 
 de: {
@@ -436,7 +456,7 @@ de: {
   "price.l4": "Eigene Erinnerungen aufs Handy",
   "price.l5": "Stimmungsverlauf, Serie und Auswertungen",
   "price.l6": "Daten jederzeit exportieren oder löschen",
-  "price.cta": "Jetzt starten", "price.note": "Monatliche Abrechnung. Keine Mindestlaufzeit. Jederzeit kündbar.",
+  "price.cta": "Jetzt starten", "price.note": "Monatliche Abrechnung. Jederzeit kündbar. 14 Tage Geld-zurück-Garantie.",
   "price.secure": "Sichere Zahlung über Stripe",
   "faq.eyebrow": "FAQ", "faq.h2": "Fragen und Antworten.",
   "faq.q1": "Ist Oasis Mind eine Therapie?", "faq.a1": "Nein. Oasis Mind ist ein Selbstfürsorge-Tool für den Alltagsstress und ersetzt keine Psychotherapie, keinen Arzt und keine Behandlung. In einer Krise zeigt die App die Hilfe- und Notrufnummern deines Landes.",
@@ -445,13 +465,18 @@ de: {
   "faq.q4": "Ist mein Tagebuch privat?", "faq.a4": "Ja. Deine Einträge sind nur mit deinem Konto verknüpft und werden auf Servern in der EU gespeichert. In den Einstellungen kannst du alles exportieren oder endgültig löschen.",
   "faq.q5": "Auf welchen Geräten läuft es?", "faq.a5": "Auf jedem aktuellen Handy, Tablet oder Computer (iPhone, Android, Mac, Windows). Link öffnen und zum Startbildschirm hinzufügen — kein App Store nötig.",
   "faq.q6": "In welchen Sprachen gibt es die App?", "faq.a6": "Die App ist derzeit auf Englisch. Weitere Sprachen folgen bald.",
-  "faq.q7": "Wie kündige ich?", "faq.a7": "Tippe in den App-Einstellungen auf „Manage subscription“ und kündige mit zwei Klicks. Du behältst den Zugang bis zum Ende des bereits bezahlten Zeitraums.",
+  "faq.q7": "Wie kündige ich?", "faq.a7": "In der App unter Einstellungen → Manage subscription oder über den Link „Verträge hier kündigen“ unten auf dieser Seite – ohne Anmeldung. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums. In den ersten 14 Tagen umentschieden? Du bekommst alles zurück.",
   "faq.q8": "Wie bekomme ich nach der Zahlung Zugang?", "faq.a8": "Direkt nach der Zahlung erhältst du eine E-Mail, um dich mit derselben Adresse anzumelden, die du beim Bezahlen verwendet hast.",
   "final.h2a": "Dein ruhigerer Kopf", "final.h2b": "beginnt heute Abend.",
   "final.p": "5 Minuten am Tag. 9,90 € im Monat. Jederzeit kündbar.",
   "final.cta": "Für 9,90 €/Monat starten",
   "foot.tag": "Schreiben, fokussieren und atmen — in 5 Minuten am Tag.",
   "foot.login": "Schon Mitglied? Anmelden", "foot.sources": "Quellen",
-  "foot.disc": "Oasis Mind ist ein Wohlbefindens-Tool und kein Medizinprodukt. Es stellt keine Diagnosen, behandelt keine Erkrankungen und ersetzt keine professionelle Hilfe. Im Notfall wähle 112."
+  "foot.disc": "Oasis Mind ist ein Wohlbefindens-Tool und kein Medizinprodukt. Es stellt keine Diagnosen, behandelt keine Erkrankungen und ersetzt keine professionelle Hilfe. Im Notfall wähle 112.",
+  "foot.imprint": "Impressum",
+  "foot.terms": "AGB",
+  "foot.privacy": "Datenschutz",
+  "foot.cancel": "Verträge hier kündigen",
+  "price.legal": "Mit dem Abo akzeptierst du unsere"
 }
 };

@@ -1,0 +1,36 @@
+@import url(/assets/fonts/fonts.css);
+:root{--purple:#7C3AED;--teal:#0E5C52;--ink:#1E2B2F;--muted:#5B6669;--line:#ECE7F3;--bg:#FBF8F3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .in,main,footer .in{width:min(820px,100% - 40px);margin:0 auto}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+header img{height:28px;width:auto;display:block}
+header a.back{font-size:14px;font-weight:700;text-decoration:none}
+main{padding:40px 0 60px}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:21px;margin:36px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:22px 0 6px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 28px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F1EAFD;font-weight:700}
+ul{padding-left:20px}
+.small{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
+footer a{color:var(--muted)}
+/* Formulário de cancelamento */
+form{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+label{font-weight:700;font-size:15px}
+input[type=email],input[type=text]{width:100%;min-height:50px;border:1.5px solid #ddd6e8;border-radius:14px;padding:0 14px;font:16px Manrope,sans-serif;background:#fff}
+.opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #ddd6e8;border-radius:14px;padding:14px;font-weight:500;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--purple)}
+.opt b{display:block}
+button{min-height:54px;border:0;border-radius:999px;background:var(--purple);color:#fff;font:800 16px Manrope,sans-serif;cursor:pointer;padding:0 26px}
+button[disabled]{opacity:.6}
+.ok{background:#DDF2EE;border-color:#9FDCD2}
+.err{color:#B42318;font-weight:600}
+@media print{header,footer,form,button{display:none}}

@@ -7,11 +7,11 @@ import { env, stripe, userFromRequest, json } from './_lib.js';
 const LOCALES = { en: 'en', es: 'es', pt: 'pt', fr: 'fr', de: 'de' };
 // Mensagem junto ao botão de pagar, no idioma da página de vendas
 const AVISO = {
-  en: 'Right after payment you will receive an email to access Oasis Mind. Cancel anytime in 2 clicks.',
-  es: 'Justo después del pago recibirás un email para acceder a Oasis Mind. Cancela cuando quieras en 2 clics.',
-  pt: 'Logo após o pagamento recebe um email para aceder ao Oasis Mind. Cancele quando quiser em 2 cliques.',
-  fr: 'Juste après le paiement, vous recevrez un e-mail pour accéder à Oasis Mind. Résiliable à tout moment en 2 clics.',
-  de: 'Direkt nach der Zahlung erhältst du eine E-Mail mit deinem Zugang zu Oasis Mind. Jederzeit mit 2 Klicks kündbar.'
+  en: 'Right after payment you will receive an email to access Oasis Mind. Cancel anytime in 2 clicks. 14-day money-back guarantee. By subscribing you agree to our [Terms](https://oasismind.eu/terms) and [Privacy Policy](https://oasismind.eu/privacy).',
+  es: 'Justo después del pago recibirás un email para acceder a Oasis Mind. Cancela cuando quieras en 2 clics. Garantía de devolución de 14 días. Al suscribirte aceptas nuestros [Términos](https://oasismind.eu/terms) y la [Política de privacidad](https://oasismind.eu/privacy).',
+  pt: 'Logo após o pagamento recebe um email para aceder ao Oasis Mind. Cancele quando quiser em 2 cliques. Garantia de reembolso de 14 dias. Ao subscrever aceita os nossos [Termos](https://oasismind.eu/terms) e a [Política de privacidade](https://oasismind.eu/privacy).',
+  fr: 'Juste après le paiement, vous recevrez un e-mail pour accéder à Oasis Mind. Résiliable à tout moment en 2 clics. Satisfait ou remboursé 14 jours. En vous abonnant, vous acceptez nos [Conditions](https://oasismind.eu/terms) et notre [Politique de confidentialité](https://oasismind.eu/privacy).',
+  de: 'Direkt nach der Zahlung erhältst du eine E-Mail mit deinem Zugang zu Oasis Mind. Jederzeit mit 2 Klicks kündbar. 14 Tage Geld-zurück-Garantie. Mit dem Abo akzeptierst du unsere [AGB](https://oasismind.eu/terms) und die [Datenschutzerklärung](https://oasismind.eu/privacy).'
 };
 // Visual do checkout só para o Oasis (não mexe na marca da conta Stripe inteira)
 const MARCA = {

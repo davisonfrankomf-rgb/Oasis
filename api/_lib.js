@@ -50,3 +50,16 @@ export async function stripe(path, params = null, method = params ? 'POST' : 'GE
 }
 
 export const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
+
+// Envio de emails transacionais pela caixa support@oasismind.eu (Hostinger).
+// Variáveis: SMTP_PASS (obrigatória), SMTP_HOST, SMTP_USER. Sem SMTP_PASS o envio é ignorado e registado no log.
+export async function enviarEmail({ to, subject, text, html, replyTo }) {
+  if (!env('SMTP_PASS')) { console.warn('email não enviado (SMTP_PASS em falta):', subject, to); return false; }
+  const { default: nodemailer } = await import('nodemailer');
+  const t = nodemailer.createTransport({
+    host: env('SMTP_HOST', 'smtp.hostinger.com'), port: 465, secure: true,
+    auth: { user: env('SMTP_USER', 'support@oasismind.eu'), pass: env('SMTP_PASS') }
+  });
+  await t.sendMail({ from: `Oasis Mind <${env('SMTP_USER', 'support@oasismind.eu')}>`, to, subject, text, html, replyTo });
+  return true;
+}
