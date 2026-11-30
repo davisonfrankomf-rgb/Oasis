@@ -24,7 +24,7 @@ const MARCA = {
   'branding_settings[logo][url]': 'https://oasismind.vercel.app/vendas/assets/logo.png'
 };
 const VERSAO_MARCA = '2025-09-30.clover';
-async function criarSessao(email, lang, origem) {
+async function criarSessao(email, lang, origem, anuncio = null) {
   const site = env('SITE_URL', 'https://oasismind.vercel.app');
   const p = {
     mode: 'subscription',
@@ -37,6 +37,8 @@ async function criarSessao(email, lang, origem) {
     locale: LOCALES[lang] || 'auto'
   };
   if (email) p.customer_email = email;
+  // Só com consentimento na página de vendas: dados para a Meta atribuir a compra ao anúncio (enviados pelo webhook)
+  if (anuncio) for (const [k, v] of Object.entries(anuncio)) if (v) p[`metadata[${k}]`] = String(v).slice(0, 490);
   p['custom_text[submit][message]'] = AVISO[lang] || AVISO.en;
   try {
     return (await stripe('checkout/sessions', { ...p, ...MARCA }, 'POST', VERSAO_MARCA)).url;
@@ -63,7 +65,14 @@ export async function GET(req) {
   try {
     const q = new URL(req.url).searchParams;
     const email = (q.get('email') || '').trim().toLowerCase();
-    const url = await criarSessao(/^\S+@\S+\.\S+$/.test(email) ? email : '', q.get('lang'), q.get('from'));
+    const anuncio = q.get('ad') === '1' ? {
+      ad_consent: '1',
+      fbp: q.get('fbp') || '',
+      fbc: q.get('fbc') || '',
+      ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim(),
+      ua: req.headers.get('user-agent') || ''
+    } : null;
+    const url = await criarSessao(/^\S+@\S+\.\S+$/.test(email) ? email : '', q.get('lang'), q.get('from'), anuncio);
     return Response.redirect(url, 303);
   } catch (e) {
     console.error('checkout', e.message);

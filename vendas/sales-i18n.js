@@ -93,6 +93,11 @@ en: {
   "foot.terms": "Terms",
   "foot.privacy": "Privacy",
   "foot.cancel": "Cancel contract here",
+  "ck.text": "We use the Meta Pixel to measure our ads — only if you allow it. Nothing is tracked without your consent.",
+  "ck.accept": "Accept",
+  "ck.reject": "Reject",
+  "ck.more": "Privacy Policy",
+  "foot.cookies": "Cookie settings",
   "price.legal": "By subscribing you agree to our"
 },
 
@@ -189,6 +194,11 @@ es: {
   "foot.terms": "Términos",
   "foot.privacy": "Privacidad",
   "foot.cancel": "Cancelar contrato aquí",
+  "ck.text": "Usamos el píxel de Meta para medir nuestros anuncios, solo si lo permites. Sin tu consentimiento no se rastrea nada.",
+  "ck.accept": "Aceptar",
+  "ck.reject": "Rechazar",
+  "ck.more": "Política de privacidad",
+  "foot.cookies": "Configuración de cookies",
   "price.legal": "Al suscribirte aceptas nuestros"
 },
 
@@ -285,6 +295,11 @@ pt: {
   "foot.terms": "Termos",
   "foot.privacy": "Privacidade",
   "foot.cancel": "Cancelar contrato aqui",
+  "ck.text": "Usamos o píxel da Meta para medir os nossos anúncios, apenas se permitir. Sem o seu consentimento nada é rastreado.",
+  "ck.accept": "Aceitar",
+  "ck.reject": "Recusar",
+  "ck.more": "Política de privacidade",
+  "foot.cookies": "Definições de cookies",
   "price.legal": "Ao subscrever aceita os nossos"
 },
 
@@ -381,6 +396,11 @@ fr: {
   "foot.terms": "Conditions",
   "foot.privacy": "Confidentialité",
   "foot.cancel": "Résilier le contrat ici",
+  "ck.text": "Nous utilisons le pixel Meta pour mesurer nos publicités, uniquement si vous l’acceptez. Aucun suivi sans votre consentement.",
+  "ck.accept": "Accepter",
+  "ck.reject": "Refuser",
+  "ck.more": "Politique de confidentialité",
+  "foot.cookies": "Paramètres des cookies",
   "price.legal": "En vous abonnant, vous acceptez nos"
 },
 
@@ -477,6 +497,11 @@ de: {
   "foot.terms": "AGB",
   "foot.privacy": "Datenschutz",
   "foot.cancel": "Verträge hier kündigen",
+  "ck.text": "Wir nutzen das Meta-Pixel, um unsere Werbung zu messen – nur mit deiner Einwilligung. Ohne Einwilligung wird nichts getrackt.",
+  "ck.accept": "Akzeptieren",
+  "ck.reject": "Ablehnen",
+  "ck.more": "Datenschutzerklärung",
+  "foot.cookies": "Cookie-Einstellungen",
   "price.legal": "Mit dem Abo akzeptierst du unsere"
 }
 };
