@@ -41,18 +41,6 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "oasismind.eu"
-        }
-      ],
-      "destination": "/vendas/index.html"
-    }
-  ],
   "redirects": [
     {
       "source": "/vendas",
