@@ -182,7 +182,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 
 /* Preço */
 .pricing .wrap{display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center}
-.price-card{position:relative;background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 80px #4c1d9526;border:2px solid var(--purple);display:flex;flex-direction:column;gap:18px}
+.price-card{scroll-margin-top:90px;position:relative;background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 80px #4c1d9526;border:2px solid var(--purple);display:flex;flex-direction:column;gap:18px}
 .price-card .tag{position:absolute;top:-14px;left:28px;background:var(--purple);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
 .price{display:flex;align-items:baseline;gap:8px}
 .price b{font-size:60px;letter-spacing:-.04em;line-height:1}
@@ -232,6 +232,37 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
 @media(max-width:760px){.sticky-cta{display:flex}}
 
 .ic svg{width:22px;height:22px}
+/* Animações da primeira dobra */
+.hero-copy>*{opacity:0;transform:translateY(18px);animation:sobe .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-copy>:nth-child(1){animation-delay:.05s}.hero-copy>:nth-child(2){animation-delay:.18s}.hero-copy>:nth-child(3){animation-delay:.34s}.hero-copy>:nth-child(4){animation-delay:.48s}.hero-copy>:nth-child(5){animation-delay:.6s}
+@keyframes sobe{to{opacity:1;transform:none}}
+.hero h1 .grad{background-size:220% 100%;animation:brilho 6s ease-in-out infinite alternate}
+@keyframes brilho{from{background-position:0% 50%}to{background-position:100% 50%}}
+.badge i{animation:pulso 2s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #7c3aed66}70%{box-shadow:0 0 0 9px #7c3aed00}100%{box-shadow:0 0 0 0 #7c3aed00}}
+.hero .btn-dark{position:relative;overflow:hidden}
+.hero .btn-dark::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);animation:reflexo 3.6s ease-in-out 1.6s infinite}
+@keyframes reflexo{0%{left:-60%}35%,100%{left:130%}}
+.blob{animation:aparece 1s cubic-bezier(.2,.7,.2,1) both,respira 7s ease-in-out 1s infinite}
+@keyframes aparece{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:.92;transform:translate(-50%,-50%) scale(1)}}
+@keyframes respira{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.orbit{animation:gira 26s linear infinite}
+.orbit i{position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:#2BA89A;box-shadow:0 0 0 5px #9fdcd255}
+@keyframes gira{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+.hero-phone{animation:entra 1s cubic-bezier(.2,.7,.2,1) .15s both,flutua 6s ease-in-out 1.2s infinite}
+@keyframes entra{from{opacity:0;transform:translateY(40px) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.spark{position:absolute;border-radius:50%;background:#fff;opacity:.0;animation:brilha 4s ease-in-out infinite}
+.spark.s1{width:10px;height:10px;top:18%;right:16%;animation-delay:.4s}
+.spark.s2{width:7px;height:7px;bottom:22%;right:10%;background:#9fdcd2;animation-delay:1.6s}
+.spark.s3{width:8px;height:8px;top:30%;left:12%;background:#c4b5fd;animation-delay:2.6s}
+@keyframes brilha{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.float{opacity:0;transform:translateY(14px) scale(.92);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1.2)}
+.float.on{opacity:1;transform:none;animation:boia 5s ease-in-out .6s infinite}
+.float.f2.on{animation-delay:1.4s}.float.f3.on{animation-delay:2.2s}
+@keyframes boia{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*,.float{opacity:1!important;transform:none!important}}
+
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -281,12 +312,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <div class="reveal">
+      <div class="hero-copy">
         <span class="badge"><i></i><span data-i="hero.badge"></span></span>
         <h1><span data-i="hero.h1a"></span><br><span class="grad" data-i="hero.h1b"></span></h1>
         <p class="lead" data-i="hero.p"></p>
         <div class="ctas">
-          <a class="btn btn-dark buy" href="/api/checkout"><span data-i="hero.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-dark" href="#oferta"><span data-i="hero.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#how" data-i="hero.cta2"></a>
         </div>
         <div class="trust">
@@ -295,10 +326,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
           <span><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i="hero.t3"></span></span>
         </div>
       </div>
-      <div class="stage reveal">
+      <div class="stage">
         <div class="blob" aria-hidden="true"></div>
-        <div class="orbit" aria-hidden="true"></div>
-        <div class="phone"><img src="/vendas/assets/screen-today.webp" width="585" height="1266" alt="Oasis Mind app: Today screen" data-alt="alt.today"></div>
+        <div class="orbit" aria-hidden="true"><i></i></div>
+        <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>
+        <div class="phone hero-phone"><img src="/vendas/assets/screen-today.webp" width="585" height="1266" alt="Oasis Mind app: Today screen" data-alt="alt.today"></div>
         <div class="float f1"><span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><b data-i="hero.f1b"></b><span data-i="hero.f1"></span></span></div>
         <div class="float f2"><span class="ic t"><svg aria-hidden="true"><use href="#i-moon"/></svg></span><span><b data-i="hero.f2b"></b><span data-i="hero.f2"></span></span></div>
         <div class="float f3"><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span><b data-i="hero.f3b"></b><span data-i="hero.f3"></span></span></div>
@@ -413,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
         <h2 class="h2" data-ih="price.h2" style="margin:14px 0 16px"></h2>
         <p class="lead" data-i="price.p"></p>
       </div>
-      <div class="price-card reveal">
+      <div class="price-card reveal" id="oferta">
         <span class="tag" data-i="price.tag"></span>
         <div><b style="font-size:20px">Oasis Mind</b></div>
         <div class="price"><b>€9.90</b><span data-i="price.per"></span></div>
@@ -520,6 +552,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
   // Mantém o idioma e a origem do anúncio ao ir para o pagamento
   document.querySelectorAll('a.buy').forEach(a => a.addEventListener('click', () => { a.href = '/api/checkout?from=vendas&lang=' + lang; }));
 
+
+  // Pop-ups do mockup: um de cada vez, 1,2 s de intervalo
+  document.querySelectorAll('.hero .float').forEach((el, i) => setTimeout(() => el.classList.add('on'), 1200 * (i + 1)));
   document.getElementById('ano').textContent = new Date().getFullYear();
   const nav = document.getElementById('nav'), sticky = document.getElementById('sticky');
   const aoRolar = () => { nav.classList.toggle('scrolled', scrollY > 8); sticky.classList.toggle('on', scrollY > 700 && (innerHeight + scrollY) < document.body.scrollHeight - 400); };
