@@ -40,5 +40,41 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oasismind.eu"
+        }
+      ],
+      "destination": "/vendas/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/vendas",
+      "has": [
+        {
+          "type": "host",
+          "value": "oasismind.eu"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/vendas/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oasismind.eu"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
