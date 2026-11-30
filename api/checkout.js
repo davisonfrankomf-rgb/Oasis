@@ -32,7 +32,7 @@ async function criarSessao(email, lang, origem) {
     'line_items[0][quantity]': '1',
     allow_promotion_codes: 'true',
     success_url: `${site}/?pago=1#hoje`,
-    cancel_url: origem === 'vendas' ? env('SALES_URL', `${site}/vendas/`) : `${site}/#hoje`,
+    cancel_url: origem === 'vendas' ? env('SALES_URL', 'https://oasismind.eu/') : `${site}/#hoje`,
     'subscription_data[metadata][app]': 'oasis',
     locale: LOCALES[lang] || 'auto'
   };
