@@ -5,6 +5,25 @@
 import { env, stripe, userFromRequest, json } from './_lib.js';
 
 const LOCALES = { en: 'en', es: 'es', pt: 'pt', fr: 'fr', de: 'de' };
+// Mensagem junto ao botão de pagar, no idioma da página de vendas
+const AVISO = {
+  en: 'Right after payment you will receive an email to access Oasis Mind. Cancel anytime in 2 clicks.',
+  es: 'Justo después del pago recibirás un email para acceder a Oasis Mind. Cancela cuando quieras en 2 clics.',
+  pt: 'Logo após o pagamento recebe um email para aceder ao Oasis Mind. Cancele quando quiser em 2 cliques.',
+  fr: 'Juste après le paiement, vous recevrez un e-mail pour accéder à Oasis Mind. Résiliable à tout moment en 2 clics.',
+  de: 'Direkt nach der Zahlung erhältst du eine E-Mail mit deinem Zugang zu Oasis Mind. Jederzeit mit 2 Klicks kündbar.'
+};
+// Visual do checkout só para o Oasis (não mexe na marca da conta Stripe inteira)
+const MARCA = {
+  'branding_settings[display_name]': 'Oasis Mind',
+  'branding_settings[background_color]': '#FBF8F3',
+  'branding_settings[button_color]': '#7C3AED',
+  'branding_settings[border_style]': 'rounded',
+  'branding_settings[font_family]': 'inter',
+  'branding_settings[logo][type]': 'url',
+  'branding_settings[logo][url]': 'https://oasismind.vercel.app/vendas/assets/logo.png'
+};
+const VERSAO_MARCA = '2025-09-30.clover';
 async function criarSessao(email, lang, origem) {
   const site = env('SITE_URL', 'https://oasismind.vercel.app');
   const p = {
@@ -18,8 +37,14 @@ async function criarSessao(email, lang, origem) {
     locale: LOCALES[lang] || 'auto'
   };
   if (email) p.customer_email = email;
-  const s = await stripe('checkout/sessions', p);
-  return s.url;
+  p['custom_text[submit][message]'] = AVISO[lang] || AVISO.en;
+  try {
+    return (await stripe('checkout/sessions', { ...p, ...MARCA }, 'POST', VERSAO_MARCA)).url;
+  } catch (e) {
+    // Se a Stripe recusar o visual, o pagamento continua a funcionar com o padrão
+    console.error('checkout marca', e.message);
+    return (await stripe('checkout/sessions', p)).url;
+  }
 }
 
 export async function POST(req) {

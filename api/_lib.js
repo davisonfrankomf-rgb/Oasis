@@ -37,11 +37,11 @@ export async function hasAccess(email) {
 }
 
 // Chamada à API da Stripe (formulário x-www-form-urlencoded, sem dependências)
-export async function stripe(path, params = null, method = params ? 'POST' : 'GET') {
+export async function stripe(path, params = null, method = params ? 'POST' : 'GET', version = '') {
   const body = params ? new URLSearchParams(params).toString() : undefined;
   const r = await fetch(`https://api.stripe.com/v1/${path}`, {
     method,
-    headers: { Authorization: `Bearer ${env('STRIPE_SECRET_KEY')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: `Bearer ${env('STRIPE_SECRET_KEY')}`, 'Content-Type': 'application/x-www-form-urlencoded', ...(version ? { 'Stripe-Version': version } : {}) },
     body
   });
   const out = await r.json();
