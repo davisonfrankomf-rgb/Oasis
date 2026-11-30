@@ -18,7 +18,7 @@ window.I18N = {
     'login.signin': 'Sign in',
     'login.enterCode': 'Enter',
     'login.help2': 'We\'ll email you an access code. No password needed. Check your spam folder too.',
-    'login.sentHelp': 'Code sent! Open your email and type the code here. Check your spam folder too.',
+    'login.sentHelp': 'Email sent! Tap the sign-in link in the email, or type the code here if there is one. Check your spam folder too.',
     'login.demo': 'Demo mode: use any email and the code 123456.',
     'err.email': 'Please enter a valid email.',
     'err.code': 'Invalid or expired code. Try again.',
