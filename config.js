@@ -2,7 +2,7 @@
 // Deixe supabaseUrl vazio para rodar em MODO DEMONSTRAÇÃO (tudo salvo só no aparelho, respostas da IA simuladas).
 window.APP_CONFIG = {
   nome: 'Oasis Mind',
-  dominio: 'oasismind.vercel.app',
+  dominio: 'app.oasismind.eu',
 
   // Supabase (Settings > API). Nunca coloque aqui a service_role key.
   supabaseUrl: 'https://cqbwfzzsnqwpzhkjiewg.supabase.co',
@@ -13,10 +13,10 @@ window.APP_CONFIG = {
 
   // Preço mostrado na tela de assinatura (o valor cobrado é o do preço criado na Stripe)
   precoMensal: '€9.90',
-  paginaVendas: 'https://oasismind.vercel.app',
+  paginaVendas: 'https://oasismind.eu',
 
   // E-mail de suporte mostrado em Settings
-  suporteEmail: 'hello@oasismind.app',
+  suporteEmail: 'support@oasismind.eu',
 
   // Idioma padrão e idiomas que já têm tradução completa em i18n.js
   idiomaPadrao: 'en',

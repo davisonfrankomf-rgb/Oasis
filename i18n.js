@@ -18,7 +18,7 @@ window.I18N = {
     'login.signin': 'Sign in',
     'login.enterCode': 'Enter',
     'login.help2': 'We\'ll email you an access code. No password needed. Check your spam folder too.',
-    'login.sentHelp': 'Email sent! Tap the sign-in link in the email, or type the code here if there is one. Check your spam folder too.',
+    'login.sentHelp': 'We sent a code to your email. Type it here. Check your spam folder too.',
     'login.demo': 'Demo mode: use any email and the code 123456.',
     'err.email': 'Please enter a valid email.',
     'err.code': 'Invalid or expired code. Try again.',
@@ -26,7 +26,7 @@ window.I18N = {
     'err.generic': 'Something went wrong. Please try again.',
 
     'pw.title': 'Create or change password',
-    'pw.sub': 'With a password you sign in directly, without the email link.',
+    'pw.sub': 'With a password you sign in directly, without waiting for an email code.',
     'pw.new': 'New password (at least 8 characters)',
     'pw.repeat': 'Repeat the password',
     'pw.save': 'Save password',
