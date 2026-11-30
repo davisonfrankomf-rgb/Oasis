@@ -4,7 +4,8 @@
 // Variáveis: STRIPE_SECRET_KEY, STRIPE_PRICE_ID, SITE_URL
 import { env, stripe, userFromRequest, json } from './_lib.js';
 
-async function criarSessao(email) {
+const LOCALES = { en: 'en', es: 'es', pt: 'pt', fr: 'fr', de: 'de' };
+async function criarSessao(email, lang, origem) {
   const site = env('SITE_URL', 'https://oasismind.vercel.app');
   const p = {
     mode: 'subscription',
@@ -12,9 +13,9 @@ async function criarSessao(email) {
     'line_items[0][quantity]': '1',
     allow_promotion_codes: 'true',
     success_url: `${site}/?pago=1#hoje`,
-    cancel_url: `${site}/#hoje`,
+    cancel_url: origem === 'vendas' ? `${site}/vendas/` : `${site}/#hoje`,
     'subscription_data[metadata][app]': 'oasis',
-    locale: 'auto'
+    locale: LOCALES[lang] || 'auto'
   };
   if (email) p.customer_email = email;
   const s = await stripe('checkout/sessions', p);
@@ -35,8 +36,9 @@ export async function POST(req) {
 
 export async function GET(req) {
   try {
-    const email = (new URL(req.url).searchParams.get('email') || '').trim().toLowerCase();
-    const url = await criarSessao(/^\S+@\S+\.\S+$/.test(email) ? email : '');
+    const q = new URL(req.url).searchParams;
+    const email = (q.get('email') || '').trim().toLowerCase();
+    const url = await criarSessao(/^\S+@\S+\.\S+$/.test(email) ? email : '', q.get('lang'), q.get('from'));
     return Response.redirect(url, 303);
   } catch (e) {
     console.error('checkout', e.message);
