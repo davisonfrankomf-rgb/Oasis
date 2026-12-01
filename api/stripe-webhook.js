@@ -5,7 +5,7 @@
 // Meta (opcional): META_CAPI_TOKEN, META_PIXEL_ID, META_TEST_EVENT_CODE — envia a compra (Purchase) só se houve consentimento na página de vendas
 // Variáveis: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SITE_URL
 import crypto from 'node:crypto';
-import { env, db, stripe, json } from './_lib.js';
+import { env, db, stripe, json, metaCompra } from './_lib.js';
 
 // Confere a assinatura do evento (cabeçalho Stripe-Signature) sem depender do SDK
 function assinaturaValida(raw, header, segredo) {
@@ -46,39 +46,6 @@ async function enviarCodigo(email) {
     body: JSON.stringify({ email, create_user: true })
   });
   if (!r.ok) console.error('codigo de acesso', r.status, await r.text());
-}
-
-// Conversions API da Meta: evento Purchase do lado do servidor (email só em hash SHA-256)
-async function metaCompra(o, email) {
-  const m = o.metadata || {};
-  const token = env('META_CAPI_TOKEN');
-  if (!token || m.ad_consent !== '1') return;
-  const h = v => crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
-  const user_data = {};
-  if (email) user_data.em = [h(email)];
-  if (m.fbp) user_data.fbp = m.fbp;
-  if (m.fbc) user_data.fbc = m.fbc;
-  if (m.ip) user_data.client_ip_address = m.ip;
-  if (m.ua) user_data.client_user_agent = m.ua;
-  const pais = o.customer_details?.address?.country;
-  if (pais) user_data.country = [h(pais)];
-  const corpo = {
-    data: [{
-      event_name: 'Purchase',
-      event_time: Math.floor(Date.now() / 1000),
-      event_id: o.id,
-      action_source: 'website',
-      event_source_url: 'https://oasismind.eu/',
-      user_data,
-      custom_data: { currency: (o.currency || 'eur').toUpperCase(), value: (o.amount_total ?? 990) / 100, content_name: 'Oasis Mind', content_type: 'product' }
-    }],
-    access_token: token
-  };
-  if (env('META_TEST_EVENT_CODE')) corpo.test_event_code = env('META_TEST_EVENT_CODE');
-  try {
-    const r = await fetch(`https://graph.facebook.com/v22.0/${env('META_PIXEL_ID', '1943132860146771')}/events`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
-    if (!r.ok) console.error('meta capi', r.status, await r.text()); else console.log('meta capi ok', o.id);
-  } catch (e) { console.error('meta capi', e.message); }
 }
 
 export function GET() { return new Response('ok'); }

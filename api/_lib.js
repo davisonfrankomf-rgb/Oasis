@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // Funções partilhadas pelas rotas /api (o "_" no nome impede a Vercel de expor este ficheiro como rota).
 
 export const env = (k, d = '') => process.env[k] || d;
@@ -63,3 +64,39 @@ export async function enviarEmail({ to, subject, text, html, replyTo }) {
   await t.sendMail({ from: `Oasis Mind <${env('SMTP_USER', 'support@oasismind.eu')}>`, to, subject, text, html, replyTo });
   return true;
 }
+
+// Conversions API da Meta: evento Purchase do lado do servidor (email só em hash SHA-256)
+export async function metaCompra(o, email, testCode = '') {
+  const m = o.metadata || {};
+  const token = env('META_CAPI_TOKEN');
+  if (!token || m.ad_consent !== '1') return;
+  const h = v => crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
+  const user_data = {};
+  if (email) user_data.em = [h(email)];
+  if (m.fbp) user_data.fbp = m.fbp;
+  if (m.fbc) user_data.fbc = m.fbc;
+  if (m.ip) user_data.client_ip_address = m.ip;
+  if (m.ua) user_data.client_user_agent = m.ua;
+  const pais = o.customer_details?.address?.country;
+  if (pais) user_data.country = [h(pais)];
+  const corpo = {
+    data: [{
+      event_name: 'Purchase',
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: o.id,
+      action_source: 'website',
+      event_source_url: 'https://oasismind.eu/',
+      user_data,
+      custom_data: { currency: (o.currency || 'eur').toUpperCase(), value: (o.amount_total ?? 990) / 100, content_name: 'Oasis Mind', content_type: 'product' }
+    }],
+    access_token: token
+  };
+  if (testCode || env('META_TEST_EVENT_CODE')) corpo.test_event_code = testCode || env('META_TEST_EVENT_CODE');
+  try {
+    const r = await fetch(`https://graph.facebook.com/v22.0/${env('META_PIXEL_ID', '1943132860146771')}/events`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+    const txt = await r.text();
+    if (!r.ok) console.error('meta capi', r.status, txt); else console.log('meta capi ok', o.id);
+    return { status: r.status, body: txt };
+  } catch (e) { console.error('meta capi', e.message); return { error: e.message }; }
+}
+
