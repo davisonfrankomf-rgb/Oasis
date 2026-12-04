@@ -33,7 +33,7 @@ async function gravar(email, dados) {
   if (adm.length) return 'admin';
   await db('purchases?on_conflict=email,product', {
     method: 'POST', prefer: 'resolution=merge-duplicates',
-    body: [{ email, product: 'oasis', plan: 'monthly', provider: 'stripe', updated_at: new Date().toISOString(), ...dados }]
+    body: [{ email, product: 'oasis', provider: 'stripe', updated_at: new Date().toISOString(), ...dados }]
   });
   return 'ok';
 }
@@ -59,7 +59,7 @@ export async function POST(req) {
     if (ev.type === 'checkout.session.completed' && o.mode === 'subscription') {
       const email = (o.customer_details?.email || o.customer_email || '').toLowerCase();
       if (email) {
-        const r = await gravar(email, { status: 'active', stripe_customer_id: o.customer, stripe_subscription_id: o.subscription, order_id: o.id });
+        const r = await gravar(email, { status: 'active', plan: o.metadata?.plano || 'monthly', stripe_customer_id: o.customer, stripe_subscription_id: o.subscription, order_id: o.id });
         if (r === 'ok') await enviarCodigo(email);
       }
       await metaCompra(o, email);
@@ -67,7 +67,7 @@ export async function POST(req) {
       const email = await emailDoCliente(o.customer);
       const fim = o.items?.data?.[0]?.current_period_end || o.current_period_end;
       const status = ev.type === 'customer.subscription.deleted' ? 'revoked' : ATIVOS.includes(o.status) ? 'active' : 'revoked';
-      if (email) await gravar(email, { status, stripe_customer_id: o.customer, stripe_subscription_id: o.id, current_period_end: fim ? new Date(fim * 1000).toISOString() : null });
+      if (email) await gravar(email, { status, ...(o.metadata?.plano ? { plan: o.metadata.plano } : {}), stripe_customer_id: o.customer, stripe_subscription_id: o.id, current_period_end: fim ? new Date(fim * 1000).toISOString() : null });
     } else if (ev.type === 'invoice.paid' && o.customer) {
       const email = (o.customer_email || '').toLowerCase() || await emailDoCliente(o.customer);
       if (email) await gravar(email, { status: 'active', stripe_customer_id: o.customer });

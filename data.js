@@ -1,57 +1,43 @@
 // Conteúdo fixo do app: perguntas guiadas, dicas científicas e linhas de apoio por país.
-// Linhas de apoio verificadas em 30/11/2026 — revisar a cada 6 meses.
+// Linhas de apoio verificadas em 04/12/2026 (CVV 188: cvv.org.br) — revisar a cada 6 meses.
 window.OASIS_DATA = {
   // Perguntas para começar a escrever (uma por dia, em rotação; a pessoa pode trocar)
   journalPrompts: [
-    'What\'s taking up the most space in your head right now?',
-    'What are you worried about? Write all of it, even the small things.',
-    'What do you need to do — and what can wait?',
-    'What happened today that you keep thinking about?',
-    'What are you carrying that isn\'t yours to carry?',
-    'If your body could talk right now, what would it say?',
-    'What is one thing you are avoiding — and why?',
-    'What went well today, even something small?',
-    'What would make tomorrow a little easier?',
-    'Which thought keeps coming back? Write it down as it is.',
-    'What do you need more of: rest, focus or connection?',
-    'What are three things you\'re grateful for today?'
+    'O que está ocupando mais espaço na sua cabeça agora?',
+    'Com o que você está preocupado? Escreva tudo, até as coisas pequenas.',
+    'O que você precisa fazer — e o que pode esperar?',
+    'O que aconteceu hoje que não sai da sua cabeça?',
+    'O que você está carregando que não é seu para carregar?',
+    'Se o seu corpo pudesse falar agora, o que ele diria?',
+    'O que você está evitando fazer — e por quê?',
+    'O que deu certo hoje, mesmo que seja algo pequeno?',
+    'O que deixaria o dia de amanhã um pouco mais fácil?',
+    'Qual pensamento fica voltando? Escreva do jeito que ele vem.',
+    'Do que você precisa mais agora: descanso, foco ou companhia?',
+    'Quais são três coisas pelas quais você é grato hoje?',
+    'Qual é a menor ação que tiraria você do lugar hoje?'
   ],
 
   // Base científica, mostrada no app (sem promessas clínicas)
   tips: [
-    'Writing about stressful thoughts for a few minutes a day (expressive writing) is linked to less rumination and lower stress over time.',
-    'Putting a feeling into words (affect labeling) is linked to lower activity in the brain\'s alarm system.',
-    'Writing down your open tasks before a break or bedtime frees working memory and can help you switch off.',
-    'Noticing three good things from your day is one of the most studied ways to lift mood.',
-    'A long, slow exhale activates the body\'s calming response within a few breaths.',
-    'Working on one task at a time, in a fixed block, reduces the mental cost of constant switching.',
-    'Regular short breaks between focused blocks help protect energy and lower the risk of burnout.'
+    'Escrever sobre o que preocupa por alguns minutos por dia (escrita expressiva) está ligado a menos ruminação e menos estresse com o tempo.',
+    'Colocar um sentimento em palavras está ligado a menos atividade no sistema de alarme do cérebro.',
+    'Anotar as tarefas pendentes antes de uma pausa ou de dormir libera a memória e ajuda a desligar.',
+    'Reparar em três coisas boas do dia é uma das formas mais estudadas de melhorar o humor.',
+    'Uma expiração longa e lenta ativa a resposta de calma do corpo em poucas respirações.',
+    'Fazer uma tarefa de cada vez, num bloco fixo de tempo, reduz o custo mental de ficar pulando de uma coisa para outra.',
+    'Pausas curtas entre blocos de foco ajudam a proteger a energia e diminuem o risco de esgotamento.'
   ],
 
-  // Palavras ignoradas na nuvem "What's been on your mind"
-  stopwords: 'a about after again all also am an and any are as at be because been before being but by can could did do does doing done dont down each even feel felt for from get go going got had has have having he her here him his how i if im in into is it its ive just know like make me more most much my need not now of off on one only or other our out over really so some still than that the their them then there these they thing things think this those to today too up us very was we well were what when which while who why will with would you your yeah ok okay maybe something'.split(' '),
+  // Palavras ignoradas na nuvem "O que tem ocupado sua cabeça"
+  stopwords: 'a o e é de do da dos das em no na nos nas um uma uns umas para pra por com sem que se não nao mais muito muita mas como eu me mim meu minha meus minhas você voce vc ele ela eles elas nós nos isso isto esse essa este esta aquilo ao aos à às já ja só so também tambem estou está esta estava tô to ter tenho tem tinha ser foi era sou fazer fiz faz hoje ainda bem quando onde porque pq qual quais então entao lá la aqui ali sobre até ate depois antes cada tudo nada algo alguma algum vai vou ia dia coisa coisas acho sei sabe gente agora sempre nunca'.split(' '),
 
   // Linhas de apoio. emergency = número de emergência; lines = apoio emocional / crise.
   // Fonte geral para conferir: https://findahelpline.com
   // Linhas verificadas em 30/11/2026 (fontes oficiais ou das próprias organizações). "24/7" quando funcionam o dia todo.
   countries: {
-    DE: { name: 'Germany', emergency: '112', lines: [{ name: 'TelefonSeelsorge', phone: '0800 111 0 111', hours: '24/7' }, { name: 'TelefonSeelsorge', phone: '0800 111 0 222', hours: '24/7' }, { name: 'TelefonSeelsorge', phone: '116 123', hours: '24/7' }] },
-    AT: { name: 'Austria', emergency: '112', lines: [{ name: 'TelefonSeelsorge', phone: '142', hours: '24/7' }] },
-    CH: { name: 'Switzerland', emergency: '112', lines: [{ name: 'Die Dargebotene Hand / La Main Tendue', phone: '143', hours: '24/7' }] },
-    FR: { name: 'France', emergency: '112', lines: [{ name: 'Numéro national de prévention du suicide', phone: '3114', hours: '24/7' }] },
-    BE: { name: 'Belgium', emergency: '112', lines: [{ name: 'Centre de Prévention du Suicide (FR)', phone: '0800 32 123', hours: '24/7' }, { name: 'Zelfmoordlijn (NL)', phone: '1813', hours: '24/7' }] },
-    NL: { name: 'Netherlands', emergency: '112', lines: [{ name: '113 Zelfmoordpreventie', phone: '113', hours: '24/7' }, { name: '113 Zelfmoordpreventie', phone: '0800 0113', hours: '24/7' }] },
-    LU: { name: 'Luxembourg', emergency: '112', lines: [{ name: 'SOS Détresse', phone: '454545', hours: '11:00–23:00, Fri–Sat until 03:00' }] },
-    ES: { name: 'Spain', emergency: '112', lines: [{ name: 'Línea 024', phone: '024', hours: '24/7' }] },
-    PT: { name: 'Portugal', emergency: '112', lines: [{ name: 'Linha Nacional de Prevenção do Suicídio', phone: '1411', hours: '24/7' }, { name: 'SNS 24 – aconselhamento psicológico (opção 4)', phone: '808 24 24 24', hours: '24/7' }] },
-    IT: { name: 'Italy', emergency: '112', lines: [{ name: 'Telefono Amico Italia', phone: '02 2327 2327', hours: '09:00–24:00' }] },
-    IE: { name: 'Ireland', emergency: '112', lines: [{ name: 'Samaritans', phone: '116 123', hours: '24/7' }] },
-    GB: { name: 'United Kingdom', emergency: '999', lines: [{ name: 'Samaritans', phone: '116 123', hours: '24/7' }] },
-    SE: { name: 'Sweden', emergency: '112', lines: [{ name: 'Mind Självmordslinjen', phone: '90101', hours: '24/7' }] },
-    DK: { name: 'Denmark', emergency: '112', lines: [{ name: 'Livslinien', phone: '70 201 201', hours: '11:00–05:00' }] },
-    NO: { name: 'Norway', emergency: '113', lines: [{ name: 'Mental Helse Hjelpetelefonen', phone: '116 123', hours: '24/7' }] },
-    FI: { name: 'Finland', emergency: '112', lines: [{ name: 'MIELI Kriisipuhelin', phone: '09 2525 0111', hours: '24/7' }] },
-    PL: { name: 'Poland', emergency: '112', lines: [{ name: 'Centrum Wsparcia', phone: '800 70 2222', hours: '24/7' }, { name: 'Kryzysowy Telefon Zaufania', phone: '116 123' }] },
-    OTHER: { name: 'Other country', emergency: '112', lines: [] }
+    BR: { name: 'Brasil', emergency: '192', lines: [{ name: 'CVV – Centro de Valorização da Vida', phone: '188', hours: '24h, ligação gratuita' }] },
+    PT: { name: 'Portugal', emergency: '112', lines: [{ name: 'Linha Nacional de Prevenção do Suicídio', phone: '1411', hours: '24h' }, { name: 'SNS 24 – aconselhamento psicológico (opção 4)', phone: '808 24 24 24', hours: '24h' }] },
+    OTHER: { name: 'Outro país', emergency: '112', lines: [] }
   }
 };

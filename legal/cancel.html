@@ -1,74 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cancel contract here — Oasis Mind</title>
-<meta name="description" content="Cancel your Oasis Mind subscription or withdraw from your contract online, without signing in.">
+<title>Cancelar assinatura — Oasis Mind</title>
+<meta name="description" content="Cancele sua assinatura do Oasis Mind ou desista da compra em até 7 dias, sem precisar entrar na conta.">
 <link rel="icon" type="image/png" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/legal/legal.css">
 </head>
 <body>
-<header><div class="in"><a href="https://oasismind.eu/"><img src="/vendas/assets/logo.png" alt="Oasis Mind"></a><a class="back" href="https://app.oasismind.eu/">Open the app →</a></div></header>
+<header><div class="in"><a href="https://oasismind.eu/"><img src="/vendas/assets/logo.png" alt="Oasis Mind"></a><a class="back" href="https://app.oasismind.eu/">Abrir o app →</a></div></header>
 <main>
-<h1>Cancel contract here</h1>
-<p class="updated">Cancel your subscription or withdraw from your contract — no sign-in needed. <span lang="de">Verträge hier kündigen.</span></p>
+<h1>Cancelar assinatura</h1>
+<p class="updated">Cancele sua assinatura ou desista da compra, sem precisar entrar na conta.</p>
 
 <div id="formArea">
 <form id="f" novalidate>
   <div>
-    <label for="email">Email address used for your subscription *</label>
-    <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
+    <label for="email">E-mail usado na assinatura *</label>
+    <input type="email" id="email" required autocomplete="email" placeholder="voce@email.com">
   </div>
   <div>
-    <label for="name">Your name (optional)</label>
+    <label for="name">Seu nome (opcional)</label>
     <input type="text" id="name" autocomplete="name">
   </div>
   <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
-    <legend style="font-weight:700;margin-bottom:8px">What would you like to do? *</legend>
-    <label class="opt"><input type="radio" name="type" value="cancel" checked><span><b>Cancel my subscription</b><span class="small">Ordinary cancellation. You keep access until the end of the period you already paid for and will not be charged again.</span></span></label>
-    <label class="opt"><input type="radio" name="type" value="withdraw"><span><b>Withdraw from my contract (within 14 days)</b><span class="small">For new subscribers within 14 days of purchase. Your access ends now and we refund your first payment in full.</span></span></label>
+    <legend style="font-weight:700;margin-bottom:8px">O que você quer fazer? *</legend>
+    <label class="opt"><input type="radio" name="type" value="cancel" checked><span><b>Cancelar minha assinatura</b><span class="small">Você continua com acesso até o fim do período já pago e não será cobrado de novo.</span></span></label>
+    <label class="opt"><input type="radio" name="type" value="withdraw"><span><b>Desistir da compra (até 7 dias)</b><span class="small">Para quem assinou há até 7 dias. O acesso termina agora e devolvemos 100% do valor pago.</span></span></label>
   </fieldset>
-  <p class="small">The time of your request is recorded. We confirm it immediately on this page and by email.</p>
+  <p class="small">A data e a hora do seu pedido ficam registradas. Confirmamos na hora, nesta página e por e-mail.</p>
   <p class="err" id="err" role="alert"></p>
-  <button type="submit" id="go">Confirm now</button>
+  <button type="submit" id="go">Confirmar agora</button>
 </form>
 </div>
 
 <div id="done" class="box ok" hidden>
-  <h2 style="margin-top:0">Request received</h2>
+  <h2 style="margin-top:0">Pedido recebido</h2>
   <p id="msg"></p>
   <p class="small" id="meta"></p>
-  <button type="button" onclick="print()" style="background:#0E5C52">Save or print this confirmation</button>
+  <button type="button" onclick="print()" style="background:#0E5C52">Salvar ou imprimir esta confirmação</button>
 </div>
 
-<h2>Good to know</h2>
+<h2>Bom saber</h2>
 <ul>
-  <li>Signed in? You can also cancel in the app under <i>Settings → Manage subscription</i>.</li>
-  <li>Questions or trouble with this form? Email <a href="mailto:support@oasismind.eu">support@oasismind.eu</a> — an email is also a valid cancellation or withdrawal.</li>
-  <li>Details are in our <a href="/terms">Terms of Service</a> (sections 6 and 7).</li>
+  <li>Já está no app? Você também pode cancelar em <i>Ajustes → Gerenciar assinatura</i>.</li>
+  <li>Dúvidas ou problema com este formulário? Escreva para <a href="mailto:support@oasismind.eu">support@oasismind.eu</a>. Um e-mail também vale como pedido de cancelamento ou desistência.</li>
+  <li>Os detalhes estão nos <a href="/terms">Termos de Uso</a> (itens 6 e 7).</li>
 </ul>
 </main>
-<footer><div class="in"><nav><a href="/imprint">Legal notice</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/cancel">Cancel contract here</a></nav>© 2026 Oasis Mind · Zentury Company</div></footer>
+<footer><div class="in"><nav><a href="/imprint">Quem somos</a><a href="/terms">Termos de Uso</a><a href="/privacy">Privacidade</a><a href="/cancel">Cancelar assinatura</a></nav>© 2026 Oasis Mind · Zentury Company</div></footer>
 <script>
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
   const email = document.getElementById('email').value.trim();
   const err = document.getElementById('err'); err.textContent = '';
-  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please enter the email address you used for your subscription.'; return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Digite o e-mail que você usou na assinatura.'; return; }
   const type = document.querySelector('input[name=type]:checked').value;
-  const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Sending…';
+  const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Enviando…';
   try {
     const r = await fetch('/api/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, type, name: document.getElementById('name').value.trim() }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'failed');
     document.getElementById('msg').textContent = j.message;
-    document.getElementById('meta').textContent = 'Reference ' + j.reference + ' · Received ' + new Date(j.receivedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'medium' }) + ' · ' + email + ' · ' + (type === 'withdraw' ? 'Withdrawal' : 'Cancellation');
+    document.getElementById('meta').textContent = 'Protocolo ' + j.reference + ' · Recebido em ' + new Date(j.receivedAt).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'medium' }) + ' · ' + email + ' · ' + (type === 'withdraw' ? 'Desistência' : 'Cancelamento');
     document.getElementById('formArea').hidden = true;
     document.getElementById('done').hidden = false;
     scrollTo(0, 0);
   } catch (x) {
-    err.textContent = 'Something went wrong. Please try again or email support@oasismind.eu — an email also counts as a valid request.';
-    btn.disabled = false; btn.textContent = 'Confirm now';
+    err.textContent = 'Algo deu errado. Tente de novo ou escreva para support@oasismind.eu. Um e-mail também vale como pedido.';
+    btn.disabled = false; btn.textContent = 'Confirmar agora';
   }
 });
 </script>

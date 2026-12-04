@@ -1,12 +1,12 @@
 // POST /api/cancel  { email, type: 'cancel' | 'withdraw', name? }
-// Página pública "Cancel contract here" (§ 312k BGB / função de desistência art. 11a da Diretiva 2011/83/UE).
+// Página pública "Cancelar assinatura" (CDC art. 49 — direito de arrependimento em 7 dias).
 // - cancel: cancela no fim do período pago (cancel_at_period_end).
-// - withdraw: até 14 dias após o início -> cancela já e reembolsa 100% do primeiro pagamento.
+// - withdraw: até 7 dias após a assinatura -> cancela já e reembolsa 100% do pagamento.
 // A resposta é sempre genérica (não revela se o email tem assinatura); os detalhes vão por email.
 import { env, db, stripe, json, enviarEmail } from './_lib.js';
 
 const DIA = 86400;
-const fmt = s => new Date(s * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = s => new Date(s * 1000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
 async function processar(email, tipo) {
   const linhas = await db(`purchases?select=stripe_customer_id,stripe_subscription_id,provider&email=eq.${encodeURIComponent(email)}&stripe_subscription_id=not.is.null`);
@@ -15,29 +15,29 @@ async function processar(email, tipo) {
   const sub = await stripe(`subscriptions/${p.stripe_subscription_id}`);
   const fim = sub.items?.data?.[0]?.current_period_end || sub.current_period_end;
   if (sub.status === 'canceled') return { found: true, result: 'already', fim };
-  const dentro14 = Date.now() / 1000 - (sub.start_date || sub.created) <= 14 * DIA;
+  const dentro14 = Date.now() / 1000 - (sub.start_date || sub.created) <= 7 * DIA;
 
   if (tipo === 'withdraw' && dentro14) {
     let reembolso = 0;
     const charges = await stripe(`charges?customer=${encodeURIComponent(sub.customer)}&limit=10`);
     const c = (charges.data || []).find(x => x.status === 'succeeded' && x.amount > x.amount_refunded && x.created >= (sub.start_date || sub.created) - 3600);
     if (c) {
-      const r = await stripe('refunds', { charge: c.id, reason: 'requested_by_customer', 'metadata[motivo]': 'withdrawal_14_days' });
+      const r = await stripe('refunds', { charge: c.id, reason: 'requested_by_customer', 'metadata[motivo]': 'arrependimento_7_dias' });
       reembolso = r.amount || 0;
     }
     await stripe(`subscriptions/${sub.id}`, null, 'DELETE');
-    return { found: true, result: 'withdrawn', reembolso, moeda: (c?.currency || 'eur').toUpperCase() };
+    return { found: true, result: 'withdrawn', reembolso, moeda: (c?.currency || 'brl').toUpperCase() };
   }
   if (!sub.cancel_at_period_end) await stripe(`subscriptions/${sub.id}`, { cancel_at_period_end: 'true' });
   return { found: true, result: tipo === 'withdraw' ? 'late_withdraw' : 'cancelled', fim };
 }
 
 function textoEmail(r, ref, quando, tipo) {
-  const cab = `Reference: ${ref}\nReceived: ${quando}\nRequest: ${tipo === 'withdraw' ? 'Withdrawal from contract' : 'Cancellation'}\n\n`;
-  if (r.result === 'withdrawn') return cab + `Your withdrawal has been processed. Your Oasis Mind subscription has ended and your access has been closed.\n` + (r.reembolso ? `A full refund of ${(r.reembolso / 100).toFixed(2)} ${r.moeda} has been issued to your original payment method. It usually appears within 5–10 business days.\n` : `There was no payment to refund.\n`);
-  if (r.result === 'late_withdraw') return cab + `The 14-day withdrawal period for your subscription has already expired, so we have processed your request as a cancellation.\nYour subscription will end on ${fmt(r.fim)}. You keep access until then and will not be charged again.\n`;
-  if (r.result === 'already') return cab + `Your subscription was already cancelled. You will not be charged again.\n`;
-  return cab + `Your cancellation is confirmed. Your subscription will end on ${fmt(r.fim)}. You keep full access until then and will not be charged again.\nChanged your mind? You can resume anytime before that date in the app under Settings → Manage subscription.\n`;
+  const cab = `Protocolo: ${ref}\nRecebido em: ${quando}\nPedido: ${tipo === 'withdraw' ? 'Desistência da compra (arrependimento)' : 'Cancelamento'}\n\n`;
+  if (r.result === 'withdrawn') return cab + `Sua desistência foi processada. Sua assinatura do Oasis Mind foi encerrada e o acesso foi fechado.\n` + (r.reembolso ? `Devolvemos 100% do valor (R$ ${(r.reembolso / 100).toFixed(2).replace('.', ',')}) no mesmo meio de pagamento. No cartão, o estorno pode levar até duas faturas para aparecer, conforme a operadora.\n` : `Não havia pagamento a devolver.\n`);
+  if (r.result === 'late_withdraw') return cab + `O prazo de 7 dias para desistir da compra já passou, então registramos seu pedido como cancelamento.\nSua assinatura termina em ${fmt(r.fim)}. Você continua com acesso até lá e não será cobrado de novo.\n`;
+  if (r.result === 'already') return cab + `Sua assinatura já estava cancelada. Você não será cobrado de novo.\n`;
+  return cab + `Seu cancelamento está confirmado. Sua assinatura termina em ${fmt(r.fim)}. Você continua com acesso completo até lá e não será cobrado de novo.\nMudou de ideia? Você pode reativar antes dessa data no app, em Ajustes → Gerenciar assinatura.\n`;
 }
 
 export async function POST(req) {
@@ -49,18 +49,18 @@ export async function POST(req) {
 
   const recebido = new Date();
   const ref = 'OM-' + recebido.getTime().toString(36).toUpperCase();
-  const quando = recebido.toUTCString();
+  const quando = recebido.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'medium' }) + ' (horário de Brasília)';
   let r = { found: false }, erro = null;
   try { r = await processar(email, tipo); } catch (e) { erro = e.message; console.error('cancel', ref, e.message); }
 
   // Confirmação ao cliente (só se houver assinatura) e registo para o suporte (sempre)
   try {
-    if (r.found) await enviarEmail({ to: email, subject: `Oasis Mind — your ${tipo === 'withdraw' ? 'withdrawal' : 'cancellation'} is confirmed (${ref})`, text: `Hi${nome ? ' ' + nome : ''},\n\n${textoEmail(r, ref, quando, tipo)}\nQuestions? Just reply to this email.\n\nOasis Mind · Zentury Company\nhttps://oasismind.eu`, replyTo: env('SMTP_USER', 'support@oasismind.eu') });
+    if (r.found) await enviarEmail({ to: email, subject: `Oasis Mind — ${tipo === 'withdraw' ? 'sua desistência' : 'seu cancelamento'} está confirmado (${ref})`, text: `Olá${nome ? ' ' + nome : ''},\n\n${textoEmail(r, ref, quando, tipo)}\nDúvidas? É só responder este e-mail.\n\nOasis Mind · Zentury Company\nhttps://oasismind.eu`, replyTo: env('SMTP_USER', 'support@oasismind.eu') });
     await enviarEmail({ to: env('SMTP_USER', 'support@oasismind.eu'), subject: `[Oasis] ${tipo} ${ref} ${r.found ? r.result : 'SEM ASSINATURA'}${erro ? ' ERRO' : ''}`, text: `Email: ${email}\nNome: ${nome}\nTipo: ${tipo}\nRecebido: ${quando}\nResultado: ${JSON.stringify(r)}\nErro: ${erro || '-'}\n${erro || !r.found ? '\nVERIFICAR MANUALMENTE.' : ''}` });
   } catch (e) { console.error('cancel email', ref, e.message); }
 
   const message = tipo === 'withdraw'
-    ? 'We have received your withdrawal. If there is an active subscription for this email, it has been ended and your first payment is being refunded in full. You will receive a confirmation by email.'
-    : 'We have received your cancellation. If there is an active subscription for this email, it will end at the close of the current paid period and you will not be charged again. You will receive a confirmation by email.';
+    ? 'Recebemos sua desistência. Se houver uma assinatura ativa com este e-mail, ela foi encerrada e o valor pago está sendo devolvido integralmente. Você vai receber a confirmação por e-mail.'
+    : 'Recebemos seu cancelamento. Se houver uma assinatura ativa com este e-mail, ela termina no fim do período já pago e você não será cobrado de novo. Você vai receber a confirmação por e-mail.';
   return json({ ok: true, reference: ref, receivedAt: recebido.toISOString(), message });
 }

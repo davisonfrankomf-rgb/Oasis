@@ -15,7 +15,7 @@ function t(k, vars = {}) {
   const dict = (window.I18N[LANG] && window.I18N[LANG][k]) ?? window.I18N.en[k] ?? k;
   return dict.replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
 }
-const SPEECH_LANG = { en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT' };
+const SPEECH_LANG = { en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR' };
 
 /* ---------- Armazenamento local ---------- */
 const mem = {};
@@ -207,7 +207,7 @@ const go = h => { if (location.hash === h) render(); else location.hash = h; };
 const pais = () => DATA.countries[S.profile?.country] || DATA.countries.OTHER;
 const MOOD_COR = { 1: '#BDA4F2', 2: '#D9C9F7', 3: '#C4E6DF', 4: '#8FD3C7', 5: '#3FA796' };
 const hashN = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-const RISCO = /\b(kill myself|end my life|suicid\w*|want to die|wanna die|self[- ]?harm|hurt myself|cut myself|no reason to live|better off dead|overdos\w*|umbringen|selbstmord|suizid|me suicider|suicidarme|matarme|matar-me|suicidar)\b/i;
+const RISCO = /\b(kill myself|end my life|suicid\w*|want to die|wanna die|self[- ]?harm|hurt myself|cut myself|no reason to live|better off dead|overdos\w*|umbringen|selbstmord|suizid|me suicider|suicidarme|matarme|matar-me|suicidar|me matar|quero morrer|queria morrer|vontade de morrer|acabar com a minha vida|acabar com minha vida|tirar a minha vida|tirar minha vida|me machucar|me cortar|sem motivo pra viver|sem motivo para viver|melhor morto|melhor morta|n[aã]o quero mais viver|n[aã]o aguento mais viver)\b/i;
 
 function ligarMic(btn, campo) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -308,7 +308,7 @@ async function chamarApi(path, body = {}) {
 async function assinar(btn) {
   if (DEMO) { S.access = true; return render(); }
   btn.disabled = true;
-  try { const d = await chamarApi('/api/checkout', { email: S.user?.email }); location.href = d.url; }
+  try { const plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'monthly'; const d = await chamarApi('/api/checkout', { email: S.user?.email, plano }); location.href = d.url; }
   catch (e) { aviso(t('err.generic')); btn.disabled = false; }
 }
 async function abrirPortal(btn) {
@@ -325,13 +325,12 @@ function telaSemAcesso() {
     setTimeout(async () => { try { await Db.carregar(); } catch (e) {} if (S.access) S.pago = false; render(); }, 2500);
     return;
   }
-  const preco = CFG.precoMensal || '€14.90';
   view.innerHTML = `
     <div class="head"><span class="eyebrow">${esc(t('pay.eyebrow'))}</span><h1>${esc(t('pay.title'))}</h1><p>${esc(t('pay.sub'))}</p></div>
     ${S.pago ? `<div class="card ghost"><p class="small">${esc(t('pay.slow'))}</p></div>` : ''}
     <div class="card plano">
       <span class="label">${esc(t('pay.plan'))}</span>
-      <div class="preco"><b>${esc(preco)}</b><span>${esc(t('pay.per'))}</span></div>
+      <div class="planos" role="radiogroup">${['annual', 'quarterly', 'monthly'].map((p, i) => `<label class="plano-op"><input type="radio" name="plano" value="${p}" ${i === 0 ? 'checked' : ''}><span><b>${esc(t('plan.' + p))}</b><small>${esc(t('plan.' + p + 'Sub'))}</small></span></label>`).join('')}</div>
       <ul class="lista-check">${['f1', 'f2', 'f3', 'f4', 'f5'].map(k => `<li>${ico('i-check')}<span>${esc(t('pay.' + k))}</span></li>`).join('')}</ul>
       <button class="btn" id="assinar">${esc(t('pay.cta'))}</button>
       <p class="small muted" style="text-align:center">${esc(t('pay.cancel'))}</p>
@@ -348,7 +347,7 @@ function telaSemAcesso() {
 /* ---------- Onboarding ---------- */
 const DIAS_TODOS = [0, 1, 2, 3, 4, 5, 6];
 function telaOnboarding() {
-  const d = { name: '', goal: '', am: '08:00', pm: '21:30', country: '', ...LS.get('oasis_ob', {}) };
+  const d = { name: '', goal: '', am: '08:00', pm: '21:30', country: 'BR', ...LS.get('oasis_ob', {}) };
   let passo = 1; const total = 4;
   const desenhar = () => {
     let corpo = '';
@@ -883,7 +882,7 @@ function telaAjustes() {
       <button class="btn" id="ok" style="background:#B42318">${esc(t('set.delete'))}</button><button class="btn sec" id="nao">${esc(t('common.close'))}</button>`);
     $('#nao').onclick = fecharModal;
     $('#ok').onclick = async () => {
-      if ($('#conf').value.trim() !== 'DELETE') { $('#derr').textContent = t('set.deleteConfirm'); return; }
+      if ($('#conf').value.trim().toUpperCase() !== t('set.deleteWord')) { $('#derr').textContent = t('set.deleteConfirm'); return; }
       try { await Db.apagarConta(); fecharModal(); await Auth.sair(); aviso(t('set.deleted')); render(); }
       catch (e) { $('#derr').textContent = t('err.generic'); }
     };

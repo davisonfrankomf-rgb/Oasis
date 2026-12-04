@@ -87,7 +87,7 @@ export async function metaCompra(o, email, testCode = '') {
       action_source: 'website',
       event_source_url: 'https://oasismind.eu/',
       user_data,
-      custom_data: { currency: (o.currency || 'eur').toUpperCase(), value: (o.amount_total ?? 990) / 100, content_name: 'Oasis Mind', content_type: 'product' }
+      custom_data: { currency: (o.currency || "brl").toUpperCase(), value: (o.amount_total ?? 2990) / 100, content_name: 'Oasis Mind', content_type: 'product' }
     }],
     access_token: token
   };

@@ -1,7 +1,7 @@
 {
   "name": "Oasis Mind — AI Journal",
   "short_name": "Oasis",
-  "description": "5 minutes a day to understand what you feel — and know what to do next.",
+  "description": "5 minutos por dia para esvaziar a cabeça, focar e agir.", "lang": "pt-BR",
   "lang": "en",
   "start_url": "/?source=app",
   "scope": "/",

@@ -12,15 +12,15 @@ window.APP_CONFIG = {
   vapidPublicKey: 'BD2J98SkD46TYbep5zwVvaFYFG1-YqP3lDyFpy4t25wTvltdG8WOSNs_RufEMS_fHUXqJlbTKsgf6CSZtyRRJ4I',
 
   // Preço mostrado na tela de assinatura (o valor cobrado é o do preço criado na Stripe)
-  precoMensal: '€9.90',
+  precoMensal: 'R$ 29,90',
   paginaVendas: 'https://oasismind.eu',
 
   // E-mail de suporte mostrado em Settings
   suporteEmail: 'support@oasismind.eu',
 
   // Idioma padrão e idiomas que já têm tradução completa em i18n.js
-  idiomaPadrao: 'en',
-  idiomasAtivos: ['en'],
+  idiomaPadrao: 'pt',
+  idiomasAtivos: ['pt'],
 
   // Áudios guiados do SOS (assets/audio/*.mp3). Deixe false até subir os ficheiros.
   audioSOS: false
