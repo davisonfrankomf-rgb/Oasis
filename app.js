@@ -34,6 +34,8 @@ const somaDias = (s, n) => { const d = deIso(s); d.setDate(d.getDate() + n); ret
 const dataLonga = () => new Date().toLocaleDateString(LANG, { weekday: 'long', day: 'numeric', month: 'long' });
 const dataCurta = s => deIso(s).toLocaleDateString(LANG, { weekday: 'short', day: 'numeric', month: 'short' });
 const letraDia = s => deIso(s).toLocaleDateString(LANG, { weekday: 'narrow' });
+const TITULO = document.title || 'Oasis Mind';
+const diaCurto = add => add === 1 ? (LANG.startsWith('pt') ? 'amanhã' : 'tomorrow') : deIso(somaDias(hoje(), add)).toLocaleDateString(LANG, { weekday: 'short' }).replace('.', '');
 const horaTxt = ts => new Date(ts).toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
 const palavras = txt => (String(txt || '').trim().match(/\S+/g) || []).length;
 const mmss = s => `${Math.floor(s / 60)}:${pad(Math.max(0, s % 60))}`;
@@ -461,7 +463,7 @@ function telaHoje() {
     </div>
     <a class="item" href="#lembretes">
       <div class="ico">${ico('i-bell')}</div>
-      <div class="txt"><b>${esc(prox ? prox.r.label : t('today.noReminders'))}</b><span>${esc(prox ? `${t('today.next')} · ${prox.add === 0 ? '' : letraDia(somaDias(hoje(), prox.add)) + ' '}${prox.r.time}` : t('today.addReminder'))}</span></div>
+      <div class="txt"><b>${esc(prox ? prox.r.label : t('today.noReminders'))}</b><span>${esc(prox ? `${t('today.next')} · ${prox.add === 0 ? '' : diaCurto(prox.add) + ', '}${prox.r.time}` : t('today.addReminder'))}</span></div>
       ${ico('i-arrow')}
     </a>
     <div class="card">
@@ -706,7 +708,7 @@ function telaFocoAtivo() {
   if (!LS.get(FOCO_KEY, {}).paused) manterTelaLigada(true);
 }
 function telaFocoFim(run, feito, completo) {
-  document.title = 'Oasis Mind — Journal, Focus & Calm';
+  document.title = TITULO;
   view.innerHTML = `<div class="center" style="gap:16px;min-height:auto;padding-top:24px">
     <div class="done-ico">${ico('i-check')}</div>
     <h1>${esc(t('focus.doneTitle'))}</h1>
@@ -971,7 +973,7 @@ async function render(opts = {}) {
   $('#streak').hidden = !n; $('#streak').innerHTML = `${ico('i-flame')}${n}`; $('#streak').setAttribute('aria-label', t('today.streak', { n }));
   $('#gear').setAttribute('aria-label', t('nav.settings'));
   tabs.querySelectorAll('a').forEach(a => { const on = a.dataset.tab === rota || (rota === 'entrada' && a.dataset.tab === 'diario') || (rota === 'escrever' && a.dataset.tab === 'diario'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (rota !== 'foco') document.title = 'Oasis Mind — Journal, Focus & Calm';
+  if (rota !== 'foco') document.title = TITULO;
   if (rota === 'escrever') telaEscrever();
   else if (rota === 'diario') telaDiario();
   else if (rota === 'entrada') telaEntrada(h.slice('entrada-'.length));
