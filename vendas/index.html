@@ -493,20 +493,20 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
           <h3 data-i="plan.monthly"></h3>
           <div class="price"><b data-i="plan.monthlyPrice"></b><span data-i="plan.monthlyPer"></span></div>
           <p class="plan-note" data-i="plan.monthlyNote"></p>
-          <a class="btn btn-ghost buy" data-plano="monthly" href="/api/checkout?plano=monthly"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost buy" data-plano="monthly" href="https://pay.cakto.com.br/7itrbht_1425441"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="plan-card best reveal r-zoom">
           <span class="tag" data-i="plan.best"></span>
           <h3 data-i="plan.annual"></h3>
           <div class="price"><b data-i="plan.annualPrice"></b><span data-i="plan.annualPer"></span></div>
           <p class="plan-note" data-i="plan.annualNote"></p>
-          <a class="btn btn-purple buy" data-plano="annual" href="/api/checkout?plano=annual"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-purple buy" data-plano="annual" href="https://pay.cakto.com.br/yb6ocuv"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="plan-card reveal r-zoom">
-          <h3 data-i="plan.quarterly"></h3>
-          <div class="price"><b data-i="plan.quarterlyPrice"></b><span data-i="plan.quarterlyPer"></span></div>
-          <p class="plan-note" data-i="plan.quarterlyNote"></p>
-          <a class="btn btn-ghost buy" data-plano="quarterly" href="/api/checkout?plano=quarterly"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3 data-i="plan.semiannual"></h3>
+          <div class="price"><b data-i="plan.semiannualPrice"></b><span data-i="plan.semiannualPer"></span></div>
+          <p class="plan-note" data-i="plan.semiannualNote"></p>
+          <a class="btn btn-ghost buy" data-plano="semiannual" href="https://pay.cakto.com.br/a2s8pzo"><span data-i="plan.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <div class="plan-incl reveal">
@@ -619,9 +619,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
   const cookie = n => decodeURIComponent((document.cookie.match('(^|; )' + n + '=([^;]*)') || [])[2] || '');
 
   // Mantém o idioma ao ir para o pagamento; com aceite, envia o InitiateCheckout e os IDs do Pixel para a compra ser atribuída ao anúncio
-  const VALOR = { monthly: 29.90, quarterly: 85.22, annual: 304.98 };
+  const VALOR = { monthly: 29.90, semiannual: 161.46, annual: 304.98 };
   // Checkout da Cakto por plano (vazio = Stripe). Repassa UTMs e fbclid para a Cakto atribuir a venda ao anúncio.
-  const CAKTO = { monthly: '', quarterly: '', annual: '' };
+  const CAKTO = { monthly: 'https://pay.cakto.com.br/7itrbht_1425441', semiannual: 'https://pay.cakto.com.br/a2s8pzo', annual: 'https://pay.cakto.com.br/yb6ocuv' };
   const repassa = new URLSearchParams(location.search);
   document.querySelectorAll('a.buy').forEach(a => a.addEventListener('click', () => {
     const plano = a.dataset.plano || 'monthly';

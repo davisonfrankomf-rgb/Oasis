@@ -6,7 +6,7 @@ import { env, stripe, userFromRequest, json } from './_lib.js';
 
 const PLANOS = {
   monthly: env('STRIPE_PRICE_BR_MENSAL', 'price_1UizZiRXTlJkxb8nuHzgjipt'),
-  quarterly: env('STRIPE_PRICE_BR_TRIMESTRAL', 'price_1UizZiRXTlJkxb8n2uiEJrSI'),
+  semiannual: env('STRIPE_PRICE_BR_SEMESTRAL', ''),
   annual: env('STRIPE_PRICE_BR_ANUAL', 'price_1UizZjRXTlJkxb8ndYAxVG4p')
 };
 const LOCALES = { en: 'en', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de' };
@@ -27,7 +27,8 @@ const MARCA = {
 };
 const VERSAO_MARCA = '2025-09-30.clover';
 async function criarSessao(email, lang, origem, anuncio = null, plano = 'monthly') {
-  if (!PLANOS[plano]) plano = 'monthly';
+  if (!(plano in PLANOS)) plano = 'monthly';
+  if (!PLANOS[plano]) throw new Error('plano sem preço na Stripe: ' + plano);
   lang = lang === 'en' ? 'en' : 'pt';
   const site = env('SITE_URL', 'https://oasismind.vercel.app');
   const p = {

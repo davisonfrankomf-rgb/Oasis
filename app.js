@@ -337,7 +337,7 @@ function telaSemAcesso() {
     ${S.pago ? `<div class="card ghost"><p class="small">${esc(t('pay.slow'))}</p></div>` : ''}
     <div class="card plano">
       <span class="label">${esc(t('pay.plan'))}</span>
-      <div class="planos" role="radiogroup">${['annual', 'quarterly', 'monthly'].map((p, i) => `<label class="plano-op"><input type="radio" name="plano" value="${p}" ${i === 0 ? 'checked' : ''}><span><b>${esc(t('plan.' + p))}</b><small>${esc(t('plan.' + p + 'Sub'))}</small></span></label>`).join('')}</div>
+      <div class="planos" role="radiogroup">${['annual', 'semiannual', 'monthly'].map((p, i) => `<label class="plano-op"><input type="radio" name="plano" value="${p}" ${i === 0 ? 'checked' : ''}><span><b>${esc(t('plan.' + p))}</b><small>${esc(t('plan.' + p + 'Sub'))}</small></span></label>`).join('')}</div>
       <ul class="lista-check">${['f1', 'f2', 'f3', 'f4', 'f5'].map(k => `<li>${ico('i-check')}<span>${esc(t('pay.' + k))}</span></li>`).join('')}</ul>
       <button class="btn" id="assinar">${esc(t('pay.cta'))}</button>
       <p class="small muted" style="text-align:center">${esc(t('pay.cancel'))}</p>

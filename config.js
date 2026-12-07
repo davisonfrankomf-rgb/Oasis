@@ -16,9 +16,9 @@ window.APP_CONFIG = {
 
   // Links de checkout da Cakto por plano. Vazio = usa a Stripe (/api/checkout)
   caktoCheckout: {
-    monthly: '',
-    quarterly: '',
-    annual: ''
+    monthly: 'https://pay.cakto.com.br/7itrbht_1425441',
+    semiannual: 'https://pay.cakto.com.br/a2s8pzo',
+    annual: 'https://pay.cakto.com.br/yb6ocuv'
   },
   // Onde quem assinou pela Cakto gerencia ou cancela a assinatura
   caktoGerenciar: 'https://oasismind.eu/cancel',

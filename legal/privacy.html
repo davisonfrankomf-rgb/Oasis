@@ -26,7 +26,7 @@
 <tr><td>Nome que você escolher, objetivo, país, fuso horário, horários dos lembretes</td><td>Personalizar o app, mostrar os canais de apoio do seu país e enviar lembretes na hora certa</td><td>Execução do contrato (art. 7º, V)</td></tr>
 <tr><td><b>Anotações do diário, humor, energia e sessões de foco</b></td><td>Guardar o que você escreve para você reler e mostrar seus gráficos</td><td><b>Seu consentimento específico e destacado</b> (art. 11, I), porque essas anotações podem revelar dados sobre sua saúde</td></tr>
 <tr><td>Lembretes e inscrição de notificações (um endereço técnico criado pelo navegador)</td><td>Enviar os lembretes que você criou</td><td>Execução do contrato (art. 7º, V)</td></tr>
-<tr><td>Dados da assinatura: plano, status, IDs de cliente e assinatura na Stripe, datas. Nunca recebemos o número completo do seu cartão.</td><td>Liberar o acesso, cobrar, reembolsar e cancelar</td><td>Execução do contrato e obrigações legais e fiscais (art. 7º, II e V)</td></tr>
+<tr><td>Dados da assinatura: plano, status, código do pedido na plataforma de pagamento, datas. Nunca recebemos o número completo do seu cartão.</td><td>Liberar o acesso, cobrar, reembolsar e cancelar</td><td>Execução do contrato e obrigações legais e fiscais (art. 7º, II e V)</td></tr>
 <tr><td>E-mails de suporte e pedidos de cancelamento ou reembolso</td><td>Responder você e guardar o registro do pedido</td><td>Execução do contrato e exercício regular de direitos (art. 7º, V e VI)</td></tr>
 <tr><td>Dados técnicos: IP, tipo de navegador, registros de acesso</td><td>Manter o site seguro e funcionando, evitar abusos</td><td>Legítimo interesse (art. 7º, IX) e Marco Civil da Internet</td></tr>
 <tr><td>Medição de anúncios na página de vendas (só se você aceitar): cookies do Pixel da Meta (_fbp, _fbc), páginas vistas, início do pagamento, IP, navegador; se você assinar, um evento de compra com seu e-mail <b>criptografado</b> (hash SHA-256), país e valor</td><td>Saber quais anúncios da Meta (Facebook/Instagram) trazem visitas e assinaturas</td><td>Seu consentimento (art. 7º, I). Você pode retirar quando quiser em “Configurar cookies”, no rodapé da página de vendas</td></tr>
@@ -42,11 +42,11 @@
 <tr><th>Fornecedor</th><th>Função</th><th>Onde os dados ficam</th></tr>
 <tr><td>Supabase</td><td>Banco de dados e login (contas, diário, lembretes)</td><td>União Europeia (Frankfurt, Alemanha)</td></tr>
 <tr><td>Vercel</td><td>Hospedagem do site e do app</td><td>Rede global, incluindo Estados Unidos</td></tr>
-<tr><td>Stripe</td><td>Pagamentos, recibos, reembolsos e assinaturas</td><td>Brasil e Estados Unidos</td></tr>
+<tr><td>Cakto</td><td>Pagamentos, recibos, reembolsos e assinaturas</td><td>Brasil</td></tr>
 <tr><td>Meta Platforms</td><td>Medição de anúncios (Pixel e API de Conversões), só com seu consentimento</td><td>Estados Unidos e outros países</td></tr>
 <tr><td>Hostinger</td><td>Envio de e-mails (códigos de acesso, confirmações) e caixa de suporte</td><td>União Europeia</td></tr>
 </table>
-<p>A Stripe também atua como controladora independente para alguns dados de pagamento (por exemplo, prevenção a fraudes); veja a política de privacidade dela. Quando seu celular mostra uma notificação, o serviço de push do fabricante do navegador ou do aparelho (Google, Apple ou Mozilla) entrega o texto do lembrete que você criou. Se você usar a <i>entrada por voz</i>, o reconhecimento de fala do próprio navegador transforma sua fala em texto e pode enviar o áudio ao fabricante do navegador; nós nunca recebemos o áudio.</p>
+<p>A Cakto também atua como controladora independente para alguns dados de pagamento (por exemplo, prevenção a fraudes); veja a política de privacidade dela. Quando seu celular mostra uma notificação, o serviço de push do fabricante do navegador ou do aparelho (Google, Apple ou Mozilla) entrega o texto do lembrete que você criou. Se você usar a <i>entrada por voz</i>, o reconhecimento de fala do próprio navegador transforma sua fala em texto e pode enviar o áudio ao fabricante do navegador; nós nunca recebemos o áudio.</p>
 
 <h2>5. Transferência internacional</h2>
 <p>Seu diário fica guardado na União Europeia, que tem nível de proteção de dados equivalente ou superior ao da LGPD. Alguns fornecedores acima podem tratar dados em outros países, como os Estados Unidos. Nesses casos, a transferência segue o art. 33 da LGPD, com base em cláusulas contratuais de proteção de dados e, quando for o caso, no seu consentimento.</p>
@@ -64,7 +64,7 @@
 <p><b>App (app.oasismind.eu):</b> não usamos cookies de anúncio, de análise ou de rastreamento. O app guarda no navegador o necessário para funcionar, como sua sessão de acesso, uma cópia das anotações para uso offline e rascunhos não enviados. As fontes são servidas pelo nosso próprio domínio.</p>
 
 <h2>8. Segurança</h2>
-<p>Os dados são criptografados em trânsito (HTTPS). No banco de dados, cada conta só consegue ler as próprias anotações. Os pagamentos ficam com a Stripe; nunca vemos o número do seu cartão. Nenhum sistema é 100% seguro, então use um aparelho de confiança e proteja seu e-mail.</p>
+<p>Os dados são criptografados em trânsito (HTTPS). No banco de dados, cada conta só consegue ler as próprias anotações. Os pagamentos ficam com a Cakto; nunca vemos o número do seu cartão. Nenhum sistema é 100% seguro, então use um aparelho de confiança e proteja seu e-mail.</p>
 
 <h2>9. Seus direitos</h2>
 <p>Pela LGPD (art. 18), você pode: confirmar se tratamos seus dados, acessar, corrigir, pedir anonimização, bloqueio ou eliminação, pedir a portabilidade, saber com quem compartilhamos, ser informado sobre a possibilidade de não consentir e revogar o consentimento a qualquer momento. Muita coisa você faz sozinho no app (<i>Exportar meus dados</i>, <i>Apagar minha conta</i>). Para o resto, escreva para <a href="mailto:support@oasismind.eu">support@oasismind.eu</a>; respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>

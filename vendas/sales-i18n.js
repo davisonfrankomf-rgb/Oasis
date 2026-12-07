@@ -73,7 +73,7 @@ pt: {
   "price.p": "Todos os planos têm tudo incluído. Cancele em dois cliques quando quiser e continue usando até o fim do período pago.",
   "price.per": "/ mês",
   "plan.monthly": "Mensal", "plan.monthlyPrice": "R$ 29,90", "plan.monthlyPer": "/ mês", "plan.monthlyNote": "Cobrado todo mês",
-  "plan.quarterly": "Trimestral", "plan.quarterlyPrice": "R$ 28,40", "plan.quarterlyPer": "/ mês", "plan.quarterlyNote": "R$ 85,22 a cada 3 meses · economize 5%",
+  "plan.semiannual": "Semestral", "plan.semiannualPrice": "R$ 26,91", "plan.semiannualPer": "/ mês", "plan.semiannualNote": "R$ 161,46 a cada 6 meses · economize 10% (R$ 17,94)",
   "plan.annual": "Anual", "plan.annualPrice": "R$ 25,42", "plan.annualPer": "/ mês", "plan.annualNote": "R$ 304,98 por ano · economize 15% (R$ 53,82)",
   "plan.best": "Mais escolhido",
   "plan.cta": "Começar agora",
@@ -84,7 +84,7 @@ pt: {
   "price.l5": "Gráfico de humor, sequência e evolução",
   "price.l6": "Exporte ou apague seus dados quando quiser",
   "price.note": "Garantia de 7 dias: se não gostar, devolvemos 100% do valor.",
-  "price.secure": "Pagamento seguro pela Stripe",
+  "price.secure": "Pagamento seguro pela Cakto",
   "price.legal": "Ao assinar, você concorda com os",
 
   "faq.eyebrow": "Dúvidas", "faq.h2": "Perguntas frequentes",
@@ -93,7 +93,7 @@ pt: {
   "faq.q3": "Quanto tempo preciso por dia?", "faq.a3": "Cerca de 5 minutos. A respiração dura 1, 2 ou 5 minutos e o diário leva o tempo que você quiser.",
   "faq.q4": "Minhas anotações são privadas?", "faq.a4": "Sim. Suas anotações ficam ligadas só à sua conta, nunca são vendidas nem usadas para publicidade. Você pode exportar ou apagar tudo nas configurações.",
   "faq.q5": "Em quais aparelhos funciona?", "faq.a5": "Em qualquer celular, tablet ou computador (iPhone, Android, Mac, Windows). Você abre o link e adiciona à tela inicial, sem precisar de loja de aplicativos.",
-  "faq.q6": "Qual a diferença entre os planos?", "faq.a6": "Nenhuma no conteúdo: todos têm tudo. Muda só a forma de pagar. No trimestral você economiza 5% e no anual 15%.",
+  "faq.q6": "Qual a diferença entre os planos?", "faq.a6": "Nenhuma no conteúdo: todos têm tudo. Muda só a forma de pagar. No semestral você economiza 10% e no anual 15%.",
   "faq.q7": "Como eu cancelo?", "faq.a7": "No app, em Ajustes → Gerenciar assinatura, ou pelo link “Cancelar assinatura” no rodapé desta página, sem precisar entrar. Você continua usando até o fim do período pago. Se pedir em até 7 dias da compra, devolvemos 100%.",
   "faq.q8": "Como recebo o acesso depois de pagar?", "faq.a8": "Logo após o pagamento você recebe um e-mail para entrar com o mesmo e-mail que usou na compra.",
 

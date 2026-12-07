@@ -3,7 +3,7 @@
 // Eventos: purchase_approved, subscription_renewed, subscription_late_recovered, subscription_resumed,
 //          subscription_canceled, refund, chargeback
 // Variáveis: CAKTO_WEBHOOK_SECRET (o "secret" que a Cakto mostra no webhook), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SITE_URL
-// Opcional: CAKTO_OFERTA_MENSAL, CAKTO_OFERTA_TRIMESTRAL, CAKTO_OFERTA_ANUAL (IDs das ofertas; sem eles o plano sai pelo preço)
+// Opcional: CAKTO_OFERTA_MENSAL, CAKTO_OFERTA_SEMESTRAL, CAKTO_OFERTA_ANUAL (IDs das ofertas; padrão = IDs dos links de checkout atuais)
 //
 // Regra de acesso: cada pagamento aprovado libera até o fim do período pago + 3 dias de tolerância
 // (current_period_end). Cancelar não fecha o acesso na hora: ele termina sozinho no fim do período.
@@ -11,7 +11,7 @@
 import crypto from 'node:crypto';
 import { env, db, json } from './_lib.js';
 
-const MESES = { monthly: 1, quarterly: 3, annual: 12 };
+const MESES = { monthly: 1, semiannual: 6, annual: 12 };
 const TOLERANCIA_DIAS = 3;
 const LIBERA = ['purchase_approved', 'subscription_renewed', 'subscription_late_recovered', 'subscription_resumed'];
 const FECHA = ['refund', 'chargeback'];
@@ -34,16 +34,16 @@ function origemValida(raw, corpo, headers, segredo) {
 }
 
 function planoDa(d) {
-  const id = d.offer?.id;
-  if (id && id === env('CAKTO_OFERTA_ANUAL', '')) return 'annual';
-  if (id && id === env('CAKTO_OFERTA_TRIMESTRAL', '')) return 'quarterly';
-  if (id && id === env('CAKTO_OFERTA_MENSAL', '')) return 'monthly';
+  const id = String(d.offer?.id || '');
+  if (id && id === env('CAKTO_OFERTA_ANUAL', 'yb6ocuv')) return 'annual';
+  if (id && id === env('CAKTO_OFERTA_SEMESTRAL', 'a2s8pzo')) return 'semiannual';
+  if (id && id === env('CAKTO_OFERTA_MENSAL', '7itrbht')) return 'monthly';
   const nome = `${d.offer?.name || ''} ${d.product?.name || ''}`.toLowerCase();
   if (/anual/.test(nome)) return 'annual';
-  if (/trimestr/.test(nome)) return 'quarterly';
+  if (/semestr/.test(nome)) return 'semiannual';
   const preco = Number(d.offer?.price ?? d.baseAmount ?? d.amount ?? 0);
   if (preco >= 200) return 'annual';
-  if (preco >= 60) return 'quarterly';
+  if (preco >= 100) return 'semiannual';
   return 'monthly';
 }
 
