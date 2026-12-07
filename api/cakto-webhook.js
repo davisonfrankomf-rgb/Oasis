@@ -80,7 +80,7 @@ async function enviarCodigo(email) {
 
 // Registro de cada aviso recebido (sem dados pessoais), para conferir a integração sem depender dos logs da Vercel
 async function registrar(event, ref, result) {
-  try { await db('webhook_events', { method: 'POST', body: [{ provider: 'cakto', event: event || null, ref: ref || null, result: String(result).slice(0, 120) }] }); }
+  try { await db('webhook_events', { method: 'POST', body: [{ provider: 'cakto', event: event || null, ref: ref || null, result: String(result).slice(0, 300) }] }); }
   catch (e) { console.error('registro webhook', e.message); }
 }
 
@@ -90,9 +90,15 @@ export async function POST(req) {
   const raw = await req.text();
   let corpo;
   try { corpo = JSON.parse(raw); } catch { await registrar(null, null, 'json_invalido'); return new Response('json inválido', { status: 400 }); }
-  const segredo = env('CAKTO_WEBHOOK_SECRET', '');
+  const segredo = env('CAKTO_WEBHOOK_SECRET', '').trim();
   if (!origemValida(raw, corpo, req.headers, segredo)) {
-    await registrar(corpo.event, corpo.data?.id, segredo ? 'segredo_nao_confere' : 'segredo_nao_configurado_na_vercel');
+    // Diagnóstico sem expor a chave: onde a Cakto mandou a chave e os tamanhos
+    const cab = [...req.headers.keys()].filter(k => /cakto|signature|secret|token|auth/i.test(k)).join('+') || 'nenhum';
+    const corpoSecret = typeof corpo.secret === 'string' ? corpo.secret.length : 'ausente';
+    const chavesCorpo = Object.keys(corpo).join('+');
+    await registrar(corpo.event, corpo.data?.id, segredo
+      ? `segredo_nao_confere|vercel=${segredo.length}|corpo=${corpoSecret}|cab=${cab}|campos=${chavesCorpo}`
+      : 'segredo_nao_configurado_na_vercel');
     return new Response('origem inválida', { status: 401 });
   }
 
