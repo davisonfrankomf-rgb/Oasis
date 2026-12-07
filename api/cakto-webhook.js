@@ -78,34 +78,49 @@ async function enviarCodigo(email) {
   if (!r.ok) console.error('codigo de acesso', r.status, await r.text());
 }
 
+// Registro de cada aviso recebido (sem dados pessoais), para conferir a integração sem depender dos logs da Vercel
+async function registrar(event, ref, result) {
+  try { await db('webhook_events', { method: 'POST', body: [{ provider: 'cakto', event: event || null, ref: ref || null, result: String(result).slice(0, 120) }] }); }
+  catch (e) { console.error('registro webhook', e.message); }
+}
+
 export function GET() { return new Response('ok'); }
 
 export async function POST(req) {
   const raw = await req.text();
   let corpo;
-  try { corpo = JSON.parse(raw); } catch { return new Response('json inválido', { status: 400 }); }
-  if (!origemValida(raw, corpo, req.headers, env('CAKTO_WEBHOOK_SECRET', ''))) return new Response('origem inválida', { status: 401 });
+  try { corpo = JSON.parse(raw); } catch { await registrar(null, null, 'json_invalido'); return new Response('json inválido', { status: 400 }); }
+  const segredo = env('CAKTO_WEBHOOK_SECRET', '');
+  if (!origemValida(raw, corpo, req.headers, segredo)) {
+    await registrar(corpo.event, corpo.data?.id, segredo ? 'segredo_nao_confere' : 'segredo_nao_configurado_na_vercel');
+    return new Response('origem inválida', { status: 401 });
+  }
 
   const ev = corpo.event, d = corpo.data || {};
   const email = String(d.customer?.email || d.customerEmail || '').trim().toLowerCase();
   try {
-    if (!email) { console.log('cakto sem email', ev, d.id); return json({ ok: true }); }
+    if (!email) { await registrar(ev, d.id, 'sem_email'); return json({ ok: true }); }
     if (LIBERA.includes(ev)) {
       // Pagamento de assinatura ainda não confirmado não libera
-      if (ev === 'purchase_approved' && d.status && d.status !== 'paid') { console.log('cakto ignorado', ev, d.status, d.id); return json({ ok: true }); }
+      if (ev === 'purchase_approved' && d.status && d.status !== 'paid') { await registrar(ev, d.id, 'ignorado_status_' + d.status); return json({ ok: true }); }
       const plan = planoDa(d);
       const antes = await db(`purchases?select=status,current_period_end&email=eq.${encodeURIComponent(email)}&product=eq.oasis`);
       const r = await gravar(email, { status: 'active', plan, order_id: d.refId || d.id || null, current_period_end: fimDoPeriodo(d, plan) });
       const jaTinhaAcesso = antes[0]?.status === 'active' && (!antes[0].current_period_end || new Date(antes[0].current_period_end) > new Date());
       if (r === 'ok' && ev === 'purchase_approved' && !jaTinhaAcesso) await enviarCodigo(email);
+      await registrar(ev, d.id, r === 'admin' ? 'admin_inalterado' : 'acesso_liberado_' + plan);
     } else if (FECHA.includes(ev)) {
-      await gravar(email, { status: 'revoked' });
+      const r = await gravar(email, { status: 'revoked' });
+      await registrar(ev, d.id, r === 'admin' ? 'admin_inalterado' : 'acesso_fechado');
+    } else {
+      await registrar(ev, d.id, 'recebido_sem_acao');
     }
     // subscription_canceled, subscription_late, subscription_renewal_refused: o acesso termina sozinho no fim do período pago
     console.log('cakto', ev, d.id, email.replace(/^(.).*(@.*)$/, '$1***$2'));
     return json({ ok: true });
   } catch (e) {
     console.error('cakto webhook', ev, e.message);
+    await registrar(ev, d.id, 'erro: ' + e.message);
     return json({ error: 'failed' }, 500);
   }
 }
