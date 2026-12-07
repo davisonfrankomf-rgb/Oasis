@@ -9,6 +9,12 @@ const DIA = 86400;
 const fmt = s => new Date(s * 1000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
 async function processar(email, tipo) {
+  // Assinaturas da Cakto: o cancelamento/reembolso é feito no painel da Cakto pelo suporte (pedido sinalizado por e-mail)
+  const cakto = await db(`purchases?select=status,current_period_end,updated_at&provider=eq.cakto&email=eq.${encodeURIComponent(email)}`);
+  if (cakto.length) {
+    const fim = cakto[0].current_period_end ? Math.floor(new Date(cakto[0].current_period_end) / 1000) - 3 * DIA : null;
+    return { found: true, result: tipo === 'withdraw' ? 'cakto_withdraw' : 'cakto_cancel', fim, manual: true };
+  }
   const linhas = await db(`purchases?select=stripe_customer_id,stripe_subscription_id,provider&email=eq.${encodeURIComponent(email)}&stripe_subscription_id=not.is.null`);
   const p = linhas.find(x => x.provider === 'stripe') || linhas[0];
   if (!p) return { found: false };
@@ -36,6 +42,8 @@ function textoEmail(r, ref, quando, tipo) {
   const cab = `Protocolo: ${ref}\nRecebido em: ${quando}\nPedido: ${tipo === 'withdraw' ? 'Desistência da compra (arrependimento)' : 'Cancelamento'}\n\n`;
   if (r.result === 'withdrawn') return cab + `Sua desistência foi processada. Sua assinatura do Oasis Mind foi encerrada e o acesso foi fechado.\n` + (r.reembolso ? `Devolvemos 100% do valor (R$ ${(r.reembolso / 100).toFixed(2).replace('.', ',')}) no mesmo meio de pagamento. No cartão, o estorno pode levar até duas faturas para aparecer, conforme a operadora.\n` : `Não havia pagamento a devolver.\n`);
   if (r.result === 'late_withdraw') return cab + `O prazo de 7 dias para desistir da compra já passou, então registramos seu pedido como cancelamento.\nSua assinatura termina em ${fmt(r.fim)}. Você continua com acesso até lá e não será cobrado de novo.\n`;
+  if (r.result === 'cakto_withdraw') return cab + `Recebemos sua desistência. Se ela estiver dentro dos 7 dias da compra, vamos encerrar sua assinatura e devolver 100% do valor pago no mesmo meio de pagamento em até 1 dia útil. Se o prazo já tiver passado, registramos o pedido como cancelamento: você não será cobrado de novo e mantém o acesso até o fim do período pago. Você vai receber a confirmação por e-mail. No cartão, o estorno pode levar até duas faturas para aparecer, conforme a operadora.\n`;
+  if (r.result === 'cakto_cancel') return cab + `Recebemos seu cancelamento. Vamos encerrar a renovação automática em até 1 dia útil e você não será cobrado de novo.` + (r.fim ? ` Você continua com acesso completo até ${fmt(r.fim)}.` : '') + `\n`;
   if (r.result === 'already') return cab + `Sua assinatura já estava cancelada. Você não será cobrado de novo.\n`;
   return cab + `Seu cancelamento está confirmado. Sua assinatura termina em ${fmt(r.fim)}. Você continua com acesso completo até lá e não será cobrado de novo.\nMudou de ideia? Você pode reativar antes dessa data no app, em Ajustes → Gerenciar assinatura.\n`;
 }
@@ -56,7 +64,7 @@ export async function POST(req) {
   // Confirmação ao cliente (só se houver assinatura) e registo para o suporte (sempre)
   try {
     if (r.found) await enviarEmail({ to: email, subject: `Oasis Mind — ${tipo === 'withdraw' ? 'sua desistência' : 'seu cancelamento'} está confirmado (${ref})`, text: `Olá${nome ? ' ' + nome : ''},\n\n${textoEmail(r, ref, quando, tipo)}\nDúvidas? É só responder este e-mail.\n\nOasis Mind · Zentury Company\nhttps://oasismind.eu`, replyTo: env('SMTP_USER', 'support@oasismind.eu') });
-    await enviarEmail({ to: env('SMTP_USER', 'support@oasismind.eu'), subject: `[Oasis] ${tipo} ${ref} ${r.found ? r.result : 'SEM ASSINATURA'}${erro ? ' ERRO' : ''}`, text: `Email: ${email}\nNome: ${nome}\nTipo: ${tipo}\nRecebido: ${quando}\nResultado: ${JSON.stringify(r)}\nErro: ${erro || '-'}\n${erro || !r.found ? '\nVERIFICAR MANUALMENTE.' : ''}` });
+    await enviarEmail({ to: env('SMTP_USER', 'support@oasismind.eu'), subject: `[Oasis] ${r.manual ? 'AÇÃO NA CAKTO: ' + (tipo === 'withdraw' ? 'cancelar e reembolsar' : 'cancelar assinatura') + ' — ' : ''}${tipo} ${ref} ${r.found ? r.result : 'SEM ASSINATURA'}${erro ? ' ERRO' : ''}`, text: `Email: ${email}\nNome: ${nome}\nTipo: ${tipo}\nRecebido: ${quando}\nResultado: ${JSON.stringify(r)}\nErro: ${erro || '-'}\n${erro || !r.found ? '\nVERIFICAR MANUALMENTE.' : ''}${r.manual ? '\nCancele a assinatura deste e-mail no painel da Cakto' + (tipo === 'withdraw' ? ' e faça o reembolso integral (arrependimento, 7 dias).' : ' (sem reembolso; o acesso termina sozinho no fim do período).') + ' Prazo prometido ao cliente: 1 dia útil.' : ''}` });
   } catch (e) { console.error('cancel email', ref, e.message); }
 
   const message = tipo === 'withdraw'

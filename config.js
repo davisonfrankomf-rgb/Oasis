@@ -11,8 +11,17 @@ window.APP_CONFIG = {
   // Notificações push (gere com: npx web-push generate-vapid-keys)
   vapidPublicKey: 'BD2J98SkD46TYbep5zwVvaFYFG1-YqP3lDyFpy4t25wTvltdG8WOSNs_RufEMS_fHUXqJlbTKsgf6CSZtyRRJ4I',
 
-  // Preço mostrado na tela de assinatura (o valor cobrado é o do preço criado na Stripe)
+  // Preço mostrado na tela de assinatura (o valor cobrado é o da oferta na Cakto)
   precoMensal: 'R$ 29,90',
+
+  // Links de checkout da Cakto por plano. Vazio = usa a Stripe (/api/checkout)
+  caktoCheckout: {
+    monthly: '',
+    quarterly: '',
+    annual: ''
+  },
+  // Onde quem assinou pela Cakto gerencia ou cancela a assinatura
+  caktoGerenciar: 'https://oasismind.eu/cancel',
   paginaVendas: 'https://oasismind.eu',
 
   // E-mail de suporte mostrado em Settings

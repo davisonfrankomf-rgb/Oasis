@@ -33,8 +33,9 @@ export async function userFromRequest(req) {
 }
 
 export async function hasAccess(email) {
-  const rows = await db(`purchases?select=status&status=eq.active&email=eq.${encodeURIComponent(email)}`);
-  return rows.length > 0;
+  // Ativo e dentro do período pago (sem data = acesso sem prazo, ex.: administrador)
+  const rows = await db(`purchases?select=status,current_period_end&status=eq.active&email=eq.${encodeURIComponent(email)}`);
+  return rows.some(r => !r.current_period_end || new Date(r.current_period_end) > new Date());
 }
 
 // Chamada à API da Stripe (formulário x-www-form-urlencoded, sem dependências)

@@ -620,8 +620,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;font-size:14px;color
 
   // Mantém o idioma ao ir para o pagamento; com aceite, envia o InitiateCheckout e os IDs do Pixel para a compra ser atribuída ao anúncio
   const VALOR = { monthly: 29.90, quarterly: 85.22, annual: 304.98 };
+  // Checkout da Cakto por plano (vazio = Stripe). Repassa UTMs e fbclid para a Cakto atribuir a venda ao anúncio.
+  const CAKTO = { monthly: '', quarterly: '', annual: '' };
+  const repassa = new URLSearchParams(location.search);
   document.querySelectorAll('a.buy').forEach(a => a.addEventListener('click', () => {
     const plano = a.dataset.plano || 'monthly';
+    if (CAKTO[plano]) {
+      if (lerC() === '1' && window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Oasis Mind ' + plano, currency: 'BRL', value: VALOR[plano] });
+      const c = new URL(CAKTO[plano]);
+      repassa.forEach((v, k) => { if (/^(utm_|src$|sck$|fbclid$)/.test(k)) c.searchParams.set(k, v); });
+      a.href = c.toString(); return;
+    }
     let u = '/api/checkout?from=vendas&lang=' + lang + '&plano=' + plano;
     if (lerC() === '1') {
       if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Oasis Mind ' + plano, currency: 'BRL', value: VALOR[plano] });

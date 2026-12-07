@@ -114,15 +114,16 @@ const Db = {
     }
     const desde = somaDias(hoje(), -90);
     const [compras, perfil, entradas, lembretes, foco] = await Promise.all([
-      S.sb.from('purchases').select('product,status,provider').eq('status', 'active'),
+      S.sb.from('purchases').select('product,status,provider,current_period_end').eq('status', 'active'),
       S.sb.from('profiles').select('*').eq('user_id', S.user.id).maybeSingle(),
       S.sb.from('entries').select('id,kind,local_date,mood,energy,prompt,body,created_at').gte('local_date', desde).order('created_at', { ascending: false }).limit(300),
       S.sb.from('reminders').select('*').order('time'),
       S.sb.from('focus_sessions').select('*').gte('local_date', somaDias(hoje(), -30)).order('started_at', { ascending: false }).limit(200)
     ]);
     if (compras.error || perfil.error || entradas.error) throw new Error('sync');
-    S.access = (compras.data || []).length > 0;
-    S.provider = (compras.data || [])[0]?.provider || null;
+    const validas = (compras.data || []).filter(c => !c.current_period_end || new Date(c.current_period_end) > new Date());
+    S.access = validas.length > 0;
+    S.provider = validas[0]?.provider || null;
     S.profile = perfil.data || null;
     S.entries = entradas.data || [];
     S.reminders = lembretes.data || [];
@@ -296,7 +297,7 @@ function telaSenha() {
   });
 }
 
-/* ---------- Assinatura (Stripe) ---------- */
+/* ---------- Assinatura (Cakto; Stripe como alternativa) ---------- */
 async function chamarApi(path, body = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (S.sb) { const tk = await token(); if (tk) headers.Authorization = `Bearer ${tk}`; }
@@ -308,10 +309,16 @@ async function chamarApi(path, body = {}) {
 async function assinar(btn) {
   if (DEMO) { S.access = true; return render(); }
   btn.disabled = true;
-  try { const plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'monthly'; const d = await chamarApi('/api/checkout', { email: S.user?.email, plano }); location.href = d.url; }
+  try {
+    const plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'monthly';
+    const cakto = (CFG.caktoCheckout || {})[plano];
+    if (cakto) { const u = new URL(cakto); if (S.user?.email) u.searchParams.set('email', S.user.email); location.href = u.toString(); return; }
+    const d = await chamarApi('/api/checkout', { email: S.user?.email, plano }); location.href = d.url;
+  }
   catch (e) { aviso(t('err.generic')); btn.disabled = false; }
 }
 async function abrirPortal(btn) {
+  if (S.provider === 'cakto') { window.open(CFG.caktoGerenciar || 'https://oasismind.eu/cancel', '_blank', 'noopener'); return; }
   btn.disabled = true;
   try { const d = await chamarApi('/api/portal'); location.href = d.url; }
   catch (e) { aviso(e.status === 404 ? t('sub.none') : t('err.generic')); btn.disabled = false; }
