@@ -81,6 +81,10 @@
     {
       "source": "/cancel",
       "destination": "/legal/cancel.html"
+    },
+    {
+      "source": "/obrigado",
+      "destination": "/vendas/obrigado.html"
     }
   ]
 }

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Compra confirmada — Oasis Mind</title>
+<meta name="theme-color" content="#0F1720">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --purple:#7C3AED;--purple-2:#6D28D9;--purple-tint:#F1EAFD;--teal:#0E5C52;--aqua:#9FDCD2;--aqua-tint:#DDF2EE;
+  --ink:#151C1F;--muted:#55606A;--line:#ECE7F3;--dark:#0F1720;
+  --grad:linear-gradient(95deg,#7C3AED 0%,#5B4BDB 45%,#1E8F80 100%);
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Fraunces',Georgia,serif;
+  --shadow:0 1px 2px #1b11330a,0 12px 32px #4c1d951a;--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);background:#FAF8FD;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1040px,100% - 40px);margin:0 auto}
+.grad{background:linear-gradient(95deg,#c4b5fd,#9fdcd2);-webkit-background-clip:text;background-clip:text;color:transparent}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Topo escuro */
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden;padding:34px 0 120px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:760px;height:760px;right:-260px;top:-320px;background:radial-gradient(circle,#7c3aed70,transparent 62%)}
+.hero::after{width:560px;height:560px;left:-240px;bottom:-330px;background:radial-gradient(circle,#1e8f8055,transparent 62%)}
+.hero .wrap{position:relative;z-index:1}
+.logo{height:34px;width:auto}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;margin-top:44px}
+.ok{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#9FDCD2;background:#9fdcd214;border:1px solid #9fdcd240;padding:7px 14px 7px 8px;border-radius:999px}
+.ok b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#9FDCD2;color:var(--dark)}
+.ok b svg{width:14px;height:14px;stroke-width:3}
+.hero h1{font-size:clamp(34px,4.8vw,56px);margin-top:20px}
+.hero p.lead{margin-top:16px;font-size:clamp(16px,1.6vw,19px);color:#C9D0D8;max-width:560px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#fff;color:var(--dark);text-decoration:none;font-weight:800;padding:15px 24px;border-radius:999px;box-shadow:0 12px 30px #00000040;transition:transform .3s var(--ease),box-shadow .3s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px #00000055}
+.cta small{font-weight:600;color:var(--muted)}
+.phone{width:min(240px,70%);margin:0 auto;border-radius:38px;padding:9px;background:#000;box-shadow:0 30px 60px #00000090,0 0 0 1.5px #ffffff30 inset;transform:rotate(4deg)}
+.phone img{border-radius:30px;width:100%;height:auto}
+
+/* Passos */
+.steps{margin-top:-80px;position:relative;z-index:2;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:20px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:var(--shadow);opacity:0;translate:0 24px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.step.in{opacity:1;translate:0 0}
+.num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:var(--grad);box-shadow:0 8px 18px #7c3aed40}
+.step h2{font-size:clamp(20px,2.2vw,24px)}
+.step p{margin-top:6px;color:var(--muted)}
+.step p b{color:var(--ink)}
+.mail{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:520px}
+.mail-top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#F7F5FB;border-bottom:1px solid var(--line);font-size:14px}
+.mail-top .av{width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.mail-top b{display:block;line-height:1.2}
+.mail-top span{color:var(--muted);font-size:13px}
+.mail-body{padding:16px;font-size:15px;color:var(--muted)}
+.code{display:flex;gap:6px;margin-top:10px}
+.code i{font-style:normal;width:38px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--ink);background:var(--purple-tint);border:1px solid #d9c8fb}
+.tip{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--aqua-tint);color:var(--teal);font-size:14.5px}
+.tip svg{width:20px;height:20px;margin-top:1px}
+.login{margin-top:16px;display:grid;gap:8px;max-width:420px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#FCFBFE}
+.login label{font-size:13px;font-weight:700}
+.login .f{height:44px;border:1px solid #DCD6E6;border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+.login .b{height:46px;border-radius:12px;background:var(--purple);color:#fff;font-weight:800;display:grid;place-items:center;margin-top:4px}
+.btn2{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--purple);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;transition:background .2s}
+.btn2:hover{background:var(--purple-2)}
+
+/* Abas de instalação */
+.tabs{display:inline-flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:#F1EEF7}
+.tabs button{border:0;background:none;font:700 14px var(--sans);padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000001a}
+.how{margin-top:14px;display:grid;gap:10px;counter-reset:h;padding:0;list-style:none}
+.how li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.how li::before{counter-increment:h;content:counter(h);width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--purple-tint);color:var(--purple-2)}
+.kbd{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:8px;background:#F1EEF7;font-weight:700;font-size:14px;white-space:nowrap}
+.kbd svg{width:16px;height:16px}
+
+/* Ajuda */
+.help{margin:56px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.card h3 svg{color:var(--purple)}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+.card li+li{margin-top:6px}
+.card a{color:var(--purple-2);font-weight:700}
+.guar{display:flex;gap:16px;align-items:center;margin-top:16px;padding:22px 24px;border-radius:20px;background:var(--dark);color:#fff}
+.guar svg{width:40px;height:40px;color:#9FDCD2;stroke-width:1.7}
+.guar p{color:#C9D0D8;font-size:15px}
+.guar b{color:#fff}
+footer{margin:56px 0 0;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media(max-width:820px){
+  .hero{padding-bottom:100px}
+  .hero-grid{grid-template-columns:1fr;gap:34px;margin-top:32px}
+  .phone{width:200px}
+  .help{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:14px;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.step{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></symbol>
+<symbol id="life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.9 7.5-9.5V5.6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M13.4 2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7"/><path d="M8 7h4M8 11h3M8 15h6"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L15 11.8l-3.6.9.9-3.6z"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="/vendas/assets/logo-white.png" alt="Oasis Mind">
+    <div class="hero-grid">
+      <div>
+        <span class="ok"><b><svg class="i"><use href="#check"/></svg></b>Compra confirmada</span>
+        <h1>Bem-vindo ao Oasis.<br><span class="grad">Seu primeiro passo começa agora.</span></h1>
+        <p class="lead">Em menos de 2 minutos você entra no app. Siga os 3 passos abaixo e use o mesmo e-mail da compra.</p>
+        <a class="cta" href="https://app.oasismind.eu" target="_blank" rel="noopener">Abrir o app <svg class="i"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="phone"><img src="/vendas/assets/screen-today.webp" alt="Tela inicial do app Oasis Mind" width="540" height="1170"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="steps" aria-label="Como acessar">
+    <article class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Abra o e-mail com o seu código</h2>
+        <p>Acabamos de enviar um e-mail para o <b>mesmo endereço que você usou na compra</b>, com o seu código de acesso.</p>
+        <div class="mail" aria-hidden="true">
+          <div class="mail-top"><span class="av">O</span><div><b>Oasis Mind</b><span>Seu código Oasis Mind: 482915</span></div></div>
+          <div class="mail-body">Use este código para entrar no app:
+            <div class="code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>5</i></div>
+          </div>
+        </div>
+        <div class="tip"><svg class="i"><use href="#info"/></svg><span>Não chegou em 2 minutos? Olhe as abas <b>Spam</b>, <b>Promoções</b> ou <b>Atualizações</b>. Você também pode pedir um código novo direto no app, no passo 2.</span></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>Entre no app com o e-mail e o código</h2>
+        <p>Abra <b>app.oasismind.eu</b>, digite o e-mail da compra, toque em <b>Enviar código de acesso</b> e depois digite o código. Não precisa criar senha.</p>
+        <div class="login" aria-hidden="true">
+          <label>E-mail que você usou na compra</label>
+          <div class="f">voce@email.com</div>
+          <label>Código de acesso do e-mail</label>
+          <div class="f">• • • • • •</div>
+          <div class="b">Entrar</div>
+        </div>
+        <a class="btn2" href="https://app.oasismind.eu" target="_blank" rel="noopener">Ir para o app <svg class="i"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>Coloque o Oasis na tela do seu celular</h2>
+        <p>O Oasis funciona no navegador, sem baixar nada da loja de apps. Adicione à tela inicial para abrir com um toque, como qualquer app, e receber os lembretes.</p>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="t-ios" aria-selected="true" aria-controls="p-ios">iPhone</button>
+          <button role="tab" id="t-and" aria-selected="false" aria-controls="p-and">Android</button>
+        </div>
+        <ol class="how" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+          <li>Abra app.oasismind.eu no <b>Safari</b></li>
+          <li>Toque em <span class="kbd"><svg class="i"><use href="#share"/></svg>Compartilhar</span></li>
+          <li>Toque em <span class="kbd"><svg class="i"><use href="#plus"/></svg>Adicionar à Tela de Início</span></li>
+          <li>Abra o Oasis pelo novo ícone e ative as notificações</li>
+        </ol>
+        <ol class="how" id="p-and" role="tabpanel" aria-labelledby="t-and" hidden>
+          <li>Abra app.oasismind.eu no <b>Chrome</b></li>
+          <li>Toque no menu <span class="kbd"><svg class="i"><use href="#dots"/></svg>⋮</span></li>
+          <li>Toque em <span class="kbd"><svg class="i"><use href="#plus"/></svg>Instalar app</span> ou <b>Adicionar à tela inicial</b></li>
+          <li>Abra o Oasis pelo novo ícone e ative as notificações</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="num"><svg class="i"><use href="#pen"/></svg></div>
+      <div>
+        <h2>Seus primeiros 5 minutos</h2>
+        <p>Na tela <b>Hoje</b>, toque em <b>Esvazie a cabeça</b> e escreva tudo o que está ocupando sua mente, sem regras. Depois escolha <b>uma única tarefa</b> e comece uma sessão de Foco. É só isso por hoje.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="help">
+    <div class="card">
+      <h3><svg class="i"><use href="#life"/></svg>Não consegue entrar?</h3>
+      <ul>
+        <li>Use <b>exatamente o mesmo e-mail</b> da compra.</li>
+        <li>Peça um código novo em <b>Enviar um novo código</b>. Cada código vale por pouco tempo.</li>
+        <li>Pagou com Pix? O acesso libera assim que o pagamento é confirmado, normalmente em segundos.</li>
+        <li>Ainda com problema? Escreva para <a href="mailto:support@oasismind.eu">support@oasismind.eu</a>. Respondemos em até 24 horas em dias úteis.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><svg class="i"><use href="#bell"/></svg>Dica para não esquecer</h3>
+      <ul>
+        <li>No app, abra <b>Lembretes</b> e escolha um horário fixo, como 8h ou 21h30.</li>
+        <li>5 minutos no mesmo horário todos os dias valem mais que 1 hora de vez em quando.</li>
+        <li>Salve este e-mail de contato: support@oasismind.eu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="guar">
+    <svg class="i"><use href="#shield"/></svg>
+    <p><b>Você tem 7 dias de garantia.</b> Se o Oasis não for para você, peça a devolução de 100% em <a href="/cancel" style="color:#9FDCD2">oasismind.eu/cancel</a>. Sem perguntas.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Oasis Mind · Zentury Company</span>
+    <nav><a href="/terms">Termos de Uso</a><a href="/privacy">Privacidade</a><a href="/imprint">Quem somos</a><a href="/cancel">Cancelar assinatura</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Abre direto na aba do aparelho da pessoa
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const abrir = id => tabs.forEach(t => { const on = t.id === id; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach(t => t.addEventListener('click', () => abrir(t.id)));
+  if (/android/i.test(navigator.userAgent)) abrir('t-and');
+  // Entrada dos passos
+  const passos = document.querySelectorAll('.step');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    passos.forEach((p, i) => { p.style.transitionDelay = (i * 90) + 'ms'; io.observe(p); });
+  } else passos.forEach(p => p.classList.add('in'));
+})();
+</script>
+</body>
+</html>
