@@ -11,16 +11,16 @@ window.APP_CONFIG = {
   // Notificações push (gere com: npx web-push generate-vapid-keys)
   vapidPublicKey: 'BD2J98SkD46TYbep5zwVvaFYFG1-YqP3lDyFpy4t25wTvltdG8WOSNs_RufEMS_fHUXqJlbTKsgf6CSZtyRRJ4I',
 
-  // Preço mostrado na tela de assinatura (o valor cobrado é o da oferta na Cakto)
+  // Preço mostrado na tela de assinatura (o valor cobrado é o da oferta na Wiven)
   precoMensal: 'R$ 29,90',
 
-  // Links de checkout da Cakto por plano. Vazio = usa a Stripe (/api/checkout)
+  // Links de checkout da Wiven por plano (campo mantém o nome antigo). Vazio = usa a Stripe (/api/checkout)
   caktoCheckout: {
-    monthly: 'https://pay.cakto.com.br/7itrbht_1425441',
-    semiannual: 'https://pay.cakto.com.br/a2s8pzo',
-    annual: 'https://pay.cakto.com.br/yb6ocuv'
+    monthly: 'https://checkout.wiven.com.br/checkout/cmxibho3j0jz101occ2e7q8lp?offer=ERBL13C',
+    semiannual: 'https://checkout.wiven.com.br/checkout/cmxibho3j0jz101occ2e7q8lp?offer=ST7HQ0R',
+    annual: 'https://checkout.wiven.com.br/checkout/cmxibho3j0jz101occ2e7q8lp?offer=50YX4XQ'
   },
-  // Onde quem assinou pela Cakto gerencia ou cancela a assinatura
+  // Onde quem assinou pela Wiven ou Cakto gerencia ou cancela a assinatura
   caktoGerenciar: 'https://oasismind.eu/cancel',
   paginaVendas: 'https://oasismind.eu',
 

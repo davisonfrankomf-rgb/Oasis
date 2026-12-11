@@ -84,7 +84,7 @@ pt: {
   "price.l5": "Gráfico de humor, sequência e evolução",
   "price.l6": "Exporte ou apague seus dados quando quiser",
   "price.note": "Garantia de 7 dias: se não gostar, devolvemos 100% do valor.",
-  "price.secure": "Pagamento seguro pela Cakto",
+  "price.secure": "Pagamento seguro pela Wiven",
   "price.legal": "Ao assinar, você concorda com os",
 
   "faq.eyebrow": "Dúvidas", "faq.h2": "Perguntas frequentes",
