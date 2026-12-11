@@ -10,10 +10,10 @@ const fmt = s => new Date(s * 1000).toLocaleDateString('pt-BR', { day: 'numeric'
 
 async function processar(email, tipo) {
   // Assinaturas da Cakto: o cancelamento/reembolso é feito no painel da Cakto pelo suporte (pedido sinalizado por e-mail)
-  const cakto = await db(`purchases?select=status,current_period_end,updated_at&provider=eq.cakto&email=eq.${encodeURIComponent(email)}`);
+  const cakto = await db(`purchases?select=status,current_period_end,updated_at,provider&provider=in.(cakto,wiven)&email=eq.${encodeURIComponent(email)}`);
   if (cakto.length) {
     const fim = cakto[0].current_period_end ? Math.floor(new Date(cakto[0].current_period_end) / 1000) - 3 * DIA : null;
-    return { found: true, result: tipo === 'withdraw' ? 'cakto_withdraw' : 'cakto_cancel', fim, manual: true };
+    return { found: true, result: tipo === 'withdraw' ? 'cakto_withdraw' : 'cakto_cancel', fim, manual: true, plataforma: cakto[0].provider === 'wiven' ? 'WIVEN' : 'CAKTO' };
   }
   const linhas = await db(`purchases?select=stripe_customer_id,stripe_subscription_id,provider&email=eq.${encodeURIComponent(email)}&stripe_subscription_id=not.is.null`);
   const p = linhas.find(x => x.provider === 'stripe') || linhas[0];
@@ -64,7 +64,7 @@ export async function POST(req) {
   // Confirmação ao cliente (só se houver assinatura) e registo para o suporte (sempre)
   try {
     if (r.found) await enviarEmail({ to: email, subject: `Oasis Mind — ${tipo === 'withdraw' ? 'sua desistência' : 'seu cancelamento'} está confirmado (${ref})`, text: `Olá${nome ? ' ' + nome : ''},\n\n${textoEmail(r, ref, quando, tipo)}\nDúvidas? É só responder este e-mail.\n\nOasis Mind · Zentury Company\nhttps://oasismind.eu`, replyTo: env('SMTP_USER', 'support@oasismind.eu') });
-    await enviarEmail({ to: env('SMTP_USER', 'support@oasismind.eu'), subject: `[Oasis] ${r.manual ? 'AÇÃO NA CAKTO: ' + (tipo === 'withdraw' ? 'cancelar e reembolsar' : 'cancelar assinatura') + ' — ' : ''}${tipo} ${ref} ${r.found ? r.result : 'SEM ASSINATURA'}${erro ? ' ERRO' : ''}`, text: `Email: ${email}\nNome: ${nome}\nTipo: ${tipo}\nRecebido: ${quando}\nResultado: ${JSON.stringify(r)}\nErro: ${erro || '-'}\n${erro || !r.found ? '\nVERIFICAR MANUALMENTE.' : ''}${r.manual ? '\nCancele a assinatura deste e-mail no painel da Cakto' + (tipo === 'withdraw' ? ' e faça o reembolso integral (arrependimento, 7 dias).' : ' (sem reembolso; o acesso termina sozinho no fim do período).') + ' Prazo prometido ao cliente: 1 dia útil.' : ''}` });
+    await enviarEmail({ to: env('SMTP_USER', 'support@oasismind.eu'), subject: `[Oasis] ${r.manual ? 'AÇÃO NA ' + (r.plataforma || 'CAKTO') + ': ' + (tipo === 'withdraw' ? 'cancelar e reembolsar' : 'cancelar assinatura') + ' — ' : ''}${tipo} ${ref} ${r.found ? r.result : 'SEM ASSINATURA'}${erro ? ' ERRO' : ''}`, text: `Email: ${email}\nNome: ${nome}\nTipo: ${tipo}\nRecebido: ${quando}\nResultado: ${JSON.stringify(r)}\nErro: ${erro || '-'}\n${erro || !r.found ? '\nVERIFICAR MANUALMENTE.' : ''}${r.manual ? '\nCancele a assinatura deste e-mail no painel da ' + (r.plataforma === 'WIVEN' ? 'Wiven' : 'Cakto') + (tipo === 'withdraw' ? ' e faça o reembolso integral (arrependimento, 7 dias).' : ' (sem reembolso; o acesso termina sozinho no fim do período).') + ' Prazo prometido ao cliente: 1 dia útil.' : ''}` });
   } catch (e) { console.error('cancel email', ref, e.message); }
 
   const message = tipo === 'withdraw'

@@ -320,7 +320,7 @@ async function assinar(btn) {
   catch (e) { aviso(t('err.generic')); btn.disabled = false; }
 }
 async function abrirPortal(btn) {
-  if (S.provider === 'cakto') { window.open(CFG.caktoGerenciar || 'https://oasismind.eu/cancel', '_blank', 'noopener'); return; }
+  if (S.provider === 'cakto' || S.provider === 'wiven') { window.open(CFG.caktoGerenciar || 'https://oasismind.eu/cancel', '_blank', 'noopener'); return; }
   btn.disabled = true;
   try { const d = await chamarApi('/api/portal'); location.href = d.url; }
   catch (e) { aviso(e.status === 404 ? t('sub.none') : t('err.generic')); btn.disabled = false; }
