@@ -83,7 +83,8 @@ export async function POST(req) {
 
   try {
     const pago = /TRANSACTION_PAID|PAYMENT_PAID|ORDER_PAID|APPROVED/.test(ev) || /SUBSCRIPTION_(RENEWED|STARTED|ACTIVATED|RESUMED)/.test(ev);
-    const fecha = /REFUND_(COMPLETED|DONE|CONCLUDED)|REFUNDED|CHARGEBACK|SUBSCRIPTION_EXPIRED/.test(ev);
+    // CHARGEBACK_UPDATED não fecha: o acesso já fechou no CHARGEBACK_CREATED e a atualização pode ser a disputa ganha
+    const fecha = /REFUND_(COMPLETED|DONE|CONCLUDED)|REFUNDED|CHARGEBACK_CREATED|SUBSCRIPTION_EXPIRED/.test(ev);
     if (pago) {
       if (t.status && !/COMPLETED|PAID|APPROVED/i.test(t.status)) { await registrar(ev, ref, 'ignorado_status_' + t.status); return json({ ok: true }); }
       const p = periodo(sub);
